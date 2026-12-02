@@ -1,0 +1,28 @@
+---
+import Tampon from './Tampon.astro';
+import { site } from '../site';
+---
+<footer class="pied-site">
+  <div class="in fp">
+    <Tampon couleur="creme" />
+    <div>
+      <p class="gros">DELOS 31</p>
+      <p>Association loi 1901, {site.ville}.<br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <nav aria-label="Pied de page">
+      <a href="/association/#adherer">Adhérer</a>
+      {site.reseaux.map((r) => <a href={r.url} rel="me noopener">{r.nom}</a>)}
+      <a href="/mentions-legales/">Mentions légales</a>
+      <a href="/confidentialite/">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .pied-site { background: var(--ardoise); color: var(--creme); padding: 56px var(--g); }
+  .fp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+  .gros { font: 700 1.95rem/1.1 var(--titre); font-stretch: 150%; margin: 0 0 8px; }
+  nav { display: flex; flex-direction: column; font: 500 1rem/1 var(--titre); }
+  nav a { padding: 10px 0; }
+  @media (max-width: 760px) { .fp { grid-template-columns: 1fr; gap: 24px; } }
+</style>

@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { projet: CollectionEntry<'projets'>; titre?: 'h2' | 'h3'; }
+const { projet, titre = 'h3' } = Astro.props;
+const d = projet.data;
+const Titre = titre;
+const href = `/projets/${projet.id}/`;
+---
+<article class="projet">
+  <a class="projet-img" href={href} tabindex="-1" aria-hidden="true">
+    <Image src={d.image} alt="" widths={[600, 900, 1300]} sizes="(max-width: 900px) 100vw, 60vw" />
+  </a>
+  <div>
+    <Titre><a href={href}>{d.titre}</a></Titre>
+    <dl class="infos">
+      <dt>{d.type}</dt><dd>{d.lieu ? `${d.lieu}, ${d.dateAffichee}` : d.dateAffichee}</dd>
+      {d.artistes.length > 0 && <><dt>Avec</dt><dd>{d.artistes.join(', ')}</dd></>}
+    </dl>
+    <a class="btn contour" href={href}>Voir le projet<span class="visuellement-cache"> {d.titre}</span></a>
+  </div>
+</article>

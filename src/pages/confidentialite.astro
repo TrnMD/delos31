@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base titre="Confidentialité">
+  <header class="entete-page"><div class="in"><h1>Confidentialité</h1></div></header>
+  <section class="sec creme">
+    <div class="in prose">
+      <h2>Ce que nous collectons</h2>
+      <p>Uniquement ce que vous saisissez dans les formulaires : votre nom, votre adresse e-mail et votre message (formulaire de contact), ou votre adresse e-mail seule (inscription aux rendez-vous).</p>
+      <h2>Pourquoi</h2>
+      <p>Pour vous répondre, et pour vous prévenir des prochains événements si vous l'avez demandé. Ces données ne sont ni vendues ni cédées.</p>
+      <h2>Combien de temps</h2>
+      <p>Les messages sont conservés un an au plus. Votre adresse reste sur la liste des rendez-vous jusqu'à ce que vous demandiez à en être retiré.</p>
+      <h2>Où</h2>
+      <p>Les formulaires sont reçus par notre hébergeur, {site.legal.hebergeur}, qui les transmet au comité de l'association.</p>
+      <h2>Cookies</h2>
+      <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de suivi.</p>
+      <h2>Vos droits</h2>
+      <p>Vous pouvez consulter, corriger ou faire supprimer vos données en écrivant à <a href={`mailto:${site.email}`}>{site.email}</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    </div>
+  </section>
+</Base>
+<style>.prose h2 { font-size: 1.56rem; margin: 40px 0 8px; } .prose h2:first-child { margin-top: 0; }</style>

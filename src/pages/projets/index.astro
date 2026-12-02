@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjetLigne from '../../components/ProjetLigne.astro';
+import { projetsAVenir, projetsPasses } from '../../data/projets';
+const aVenir = await projetsAVenir();
+const passes = await projetsPasses();
+---
+<Base titre="Projets" description="Expositions, performances et installations de Delos 31.">
+  <header class="entete-page"><div class="in"><h1>Projets</h1><p>Expositions, performances et installations. Les œuvres du nouveau monde se montrent lors d'événements, sur place, ensemble.</p></div></header>
+  {aVenir.length > 0 && (
+    <section class="sec" aria-labelledby="t-av"><div class="in"><h2 id="t-av">À venir</h2>{aVenir.map((p) => <ProjetLigne projet={p} />)}</div></section>
+  )}
+  <section class="sec" aria-labelledby="t-pa">
+    <div class="in">
+      <h2 id="t-pa">{aVenir.length > 0 ? 'Projets passés' : 'Tous les projets'}</h2>
+      {passes.map((p) => <ProjetLigne projet={p} />)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projets = await getCollection('projets');
+  return projets.map((projet) => ({ params: { id: projet.id }, props: { projet } }));
+}
+const { projet } = Astro.props;
+const d = projet.data;
+const { Content } = await render(projet);
+const aTexte = (projet.body ?? '').trim().length > 0;
+---
+<Base titre={d.titre} description={`${d.type}${d.lieu ? `, ${d.lieu}` : ''}, ${d.dateAffichee}. Un projet de Delos 31.`} image={d.image.src}>
+  <article>
+    <header class="entete-page">
+      <div class="in">
+        <p class="retour"><a href="/projets/">Tous les projets</a></p>
+        <h1>{d.titre}</h1>
+      </div>
+    </header>
+    <figure class="grande"><Image src={d.image} alt={d.alt} widths={[800, 1300, 1900]} sizes="100vw" loading="eager" /></figure>
+    <div class="sec">
+      <div class="in fiche">
+        <dl class="infos">
+          <dt>Type</dt><dd>{d.type}</dd>
+          <dt>Date</dt><dd>{d.dateAffichee}</dd>
+          {d.lieu && <><dt>Lieu</dt><dd>{d.lieu}</dd></>}
+          {d.artistes.length > 0 && <><dt>Artistes</dt><dd>{d.artistes.join(', ')}</dd></>}
+        </dl>
+        <div class="prose">
+          {aTexte ? <Content /> : <p>La présentation de ce projet sera bientôt publiée. Pour en savoir plus, <a href="/contact/">écrivez-nous</a>.</p>}
+        </div>
+      </div>
+      {d.galerie.length > 0 && (
+        <div class="in galerie">
+          {d.galerie.map((g) => <Image src={g.src} alt={g.alt} widths={[600, 1000]} sizes="(max-width: 700px) 100vw, 50vw" />)}
+        </div>
+      )}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .retour { font: 500 1rem/1 var(--titre); margin: 0 0 16px; }
+  h1 { font-stretch: 115%; }
+  .grande { margin: 0; border-bottom: 2px solid var(--noir); }
+  .grande img { width: 100%; max-height: 80vh; object-fit: cover; filter: grayscale(1); }
+  .fiche { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+  .fiche .infos { align-content: start; margin: 0; }
+  .galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+  .galerie img { filter: grayscale(1); }
+  @media (max-width: 700px) { .fiche, .galerie { grid-template-columns: 1fr; gap: 24px; } }
+</style>

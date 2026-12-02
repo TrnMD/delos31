@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+const L = site.legal;
+const aCompleter = 'à compléter';
+---
+<Base titre="Mentions légales">
+  <header class="entete-page"><div class="in"><h1>Mentions légales</h1></div></header>
+  <section class="sec creme">
+    <div class="in prose">
+      <h2>Éditeur du site</h2>
+      <p>Association Delos 31, association loi 1901.<br />
+      Siège social : {L.siege || aCompleter}<br />
+      Numéro RNA : {L.rna || aCompleter}<br />
+      Contact : <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2>Directeur de la publication</h2>
+      <p>{L.directeurPublication}</p>
+      <h2>Hébergement</h2>
+      <p>{L.hebergeur}{L.hebergeurAdresse && <>, {L.hebergeurAdresse}</>}<br /><a href={L.hebergeurSite}>{L.hebergeurSite.replace('https://', '')}</a></p>
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes, photographies, le lévrier et le tampon de Delos 31 appartiennent à l'association et à leurs auteurs. Toute reproduction demande leur accord préalable.</p>
+      <h2>Données personnelles</h2>
+      <p>Voir la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>.prose h2 { font-size: 1.56rem; margin: 40px 0 8px; } .prose h2:first-child { margin-top: 0; }</style>

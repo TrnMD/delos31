@@ -1,0 +1,32 @@
+// Réglages du site : modifiez ici les informations de l'association.
+// Une valeur vide ('') masque l'élément correspondant sur le site.
+export const site = {
+  nom: 'Delos 31',
+  description:
+    "Delos 31, association révolutionnaire d'art contemporain à Paris. L'art pour faire société, de l'île d'Apollon jusqu'au 31e siècle.",
+  email: 'contact@delos31.fr',
+  ville: 'Paris',
+
+  // Lien vers la page d'adhésion HelloAsso (https://www.helloasso.com/associations/...)
+  adhesionUrl: '',
+
+  // Réseaux sociaux : ajoutez { nom: 'Instagram', url: 'https://instagram.com/...' }
+  reseaux: [] as { nom: string; url: string }[],
+
+  // Mentions légales
+  legal: {
+    siege: '', // adresse du siège social
+    rna: '', // numéro RNA (W751......)
+    directeurPublication: 'Alexis Faillant, président',
+    hebergeur: 'Netlify, Inc.',
+    hebergeurAdresse: '', // adresse postale de l'hébergeur (voir netlify.com)
+    hebergeurSite: 'https://www.netlify.com',
+  },
+
+  comite: [
+    { role: 'Président', nom: 'Alexis Faillant' },
+    { role: 'Responsable artistique', nom: 'Anna Smith' },
+    { role: 'Responsable organisation', nom: 'Léo Pujol Dubreil' },
+    { role: 'Responsable trésorerie', nom: 'Mila Maurand' },
+  ],
+};
