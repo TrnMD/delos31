@@ -2,54 +2,33 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
 ---
-<Base titre="L'association" description="Delos 31 tire son nom de l'île de Délos, où naquit Apollon, et se tourne vers le 31e siècle. Présentation, comité et adhésion.">
-  <header class="entete-page"><div class="in"><h1>L'association</h1></div></header>
+<Base titre="Association" description="Delos 31 tire son nom de l'île de Délos, où naquit Apollon, et se tourne vers le 31e siècle. Présentation, manifestes et comité.">
+  <header class="entete-page"><div class="in"><p class="label">Présentation et manifestes</p><h1>Association</h1></div></header>
   <section class="sec">
-    <div class="in asso">
-      <div class="prose">
-        <p class="chapeau">L'île de Délos fut jadis le nombril du monde. C'est là qu'Apollon, dieu des arts, est né. L'association Delos 31 tire son nom de ce lieu et se tourne vers le 31<sup>e</sup> siècle. Nous voulons créer des expositions signifiantes, capables de replacer l'art au centre de nos vies jusqu'au prochain millénaire.</p>
-        <p>L'association part d'une conviction : l'art doit devenir notre ciment social. Nous défendons un modèle artistique fondé sur la diffusion et la lisibilité des œuvres. Delos 31 trouvera de nouveaux modèles d'exposition et bâtira des lieux inédits. La société post-contemporaine s'y décidera.</p>
-        <p>Les œuvres du nouveau monde appartiennent aux habitants de leur territoire. « Est-ce qu'il serait possible de convaincre les Athéniens de vendre l'Acropole ? »</p>
-        <p><a href="/manifeste/">Lire le manifeste</a></p>
-      </div>
-      <div>
-        <img class="chien2" src="/img/levrier-noir.png" alt="" width="120" height="34" />
-        <h2 class="h3">Le comité</h2>
-        <ul class="comite">
-          {site.comite.map((m) => <li><span>{m.role}</span><b>{m.nom}</b></li>)}
-        </ul>
-      </div>
+    <div class="in prose">
+      <p>L'île de Délos fut jadis le nombril du monde. C'est là qu'Apollon, dieu des arts, est né. L'association Delos 31 tire son nom de ce lieu et se tourne vers le 31<sup>e</sup> siècle. Nous voulons créer des expositions signifiantes, capables de replacer l'art au centre de nos vies jusqu'au prochain millénaire.</p>
+      <p>L'association part d'une conviction : l'art doit devenir notre ciment social. Nous défendons un modèle artistique fondé sur la diffusion et la lisibilité des œuvres. Delos 31 trouvera des nouveaux modèles d'exposition et bâtira des lieux inédits. La société post-contemporaine s'y décidera.</p>
+      <p><a class="btn" href="/manifestes-delos31.pdf" download>Télécharger les manifestes (PDF)</a></p>
     </div>
   </section>
-  <section class="sec sombre" id="adherer" aria-labelledby="t-adh">
-    <div class="in adh">
-      <h2 id="t-adh">Adhérer à Delos 31</h2>
-      <div>
-        <p>Artistes, exécutants, habitants, curieux : l'adhésion soutient les événements de l'association et permet d'y prendre part.</p>
-        {site.adhesionUrl ? (
-          <a class="btn" href={site.adhesionUrl} rel="noopener">Adhérer en ligne</a>
-        ) : (
-          <>
-            <p>L'adhésion en ligne ouvre bientôt. En attendant, écrivez-nous pour rejoindre l'association.</p>
-            <a class="btn" href="/contact/">Écrire à l'association</a>
-          </>
-        )}
-      </div>
+  <section class="comite-sec">
+    <div class="in">
+      <h2><img src="/img/levrier-carmin.png" alt="" width="56" height="16" />Membres du comité :</h2>
+      <ul>
+        {site.comite.map((m) => <li>{m.role}, <b>{m.nom}</b></li>)}
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
-  .asso { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 64px; }
-  .chapeau { font-size: 1.25rem; line-height: 1.5; }
-  .chien2 { width: 120px; margin-bottom: 24px; }
-  .h3 { font-size: 1.56rem; line-height: 1.2; margin-bottom: 0.5rem; }
-  .comite { list-style: none; padding: 0; margin: 0; }
-  .comite li { padding: 14px 0; border-top: 2px solid var(--noir); }
-  .comite li:last-child { border-bottom: 2px solid var(--noir); }
-  .comite span { display: block; font: 500 0.875rem/1.4 var(--titre); }
-  .comite b { font: 700 1.25rem/1.3 var(--titre); }
-  .adh { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .adh h2 { color: var(--rose); }
-  @media (max-width: 900px) { .asso, .adh { grid-template-columns: 1fr; gap: 32px; } }
+  .entete-page { border-bottom-width: 1px; padding-bottom: 32px; }
+  .label { font: 400 0.875rem/1.4 var(--titre); margin: 0 0 8px; }
+  .prose { max-width: 800px; margin: 0; }
+  .prose p { max-width: none; margin-bottom: 2rem; }
+  .comite-sec { border-top: 1px solid var(--noir); padding: 48px var(--g) 64px; }
+  h2 { display: flex; align-items: center; gap: 12px; font: 700 1.5rem/1.2 var(--titre); margin-bottom: 24px; }
+  ul { list-style: none; margin: 0; padding: 0; font-size: 1.125rem; }
+  li { padding: 6px 0; }
+  li b { font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
 </style>

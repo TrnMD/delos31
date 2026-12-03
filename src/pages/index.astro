@@ -1,114 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Frise from '../components/Frise.astro';
-import ProjetLigne from '../components/ProjetLigne.astro';
-import Lettre from '../components/Lettre.astro';
-import { projetsTries, projetsAVenir } from '../data/projets';
-import { verbes } from '../data/verbes';
-import { site } from '../site';
-
-const recents = (await projetsTries()).slice(0, 2);
-const aVenir = await projetsAVenir();
+import Tampon from '../components/Tampon.astro';
 ---
 <Base>
   <section class="hero">
-    <div class="in">
-      <h1 class="nom">DELOS&nbsp;31</h1>
-      <Frise />
-      <div class="bas">
-        <p>L'art pour faire société, de l'île d'Apollon jusqu'au 31<sup>e</sup> siècle.</p>
-        <div class="actions">
-          <a class="btn" href="/manifeste/">Lire le manifeste</a>
-          <a class="btn contour" href="/association/#adherer">Adhérer</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec carmin" aria-labelledby="t-man">
-    <div class="in">
-      <h2 id="t-man" class="visuellement-cache">Le manifeste</h2>
-      <blockquote class="citation">L’art du nouveau monde enracine, apprend, bâtit, exerce et parle avec justesse.</blockquote>
-      <ul class="verbes">
-        {verbes.map((v) => (
-          <li><a href={`/manifeste/#${v.id}`} style={`--w:${v.w}`}><b>{v.verbe}</b><q>{v.citation}</q></a></li>
-        ))}
-      </ul>
-      <div class="actions">
-        <a class="btn" href="/manifeste/">Lire le manifeste en entier</a>
-        <a class="btn contour" href="/manifestes-delos31.pdf" download>Télécharger le PDF (5 pages)</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="t-proj">
-    <div class="in">
-      <div class="titre-ligne">
-        <h2 id="t-proj">Projets récents</h2>
-        <a href="/projets/">Tous les projets</a>
-      </div>
-      <div>{recents.map((p) => <ProjetLigne projet={p} />)}</div>
-    </div>
-  </section>
-
-  <section class="sec sombre" aria-labelledby="t-ag">
-    <div class="in agenda">
-      <div>
-        <h2 id="t-ag">Agenda</h2>
-        {aVenir.length > 0 ? (
-          <ul class="rdv">
-            {aVenir.map((p) => (
-              <li><a href={`/projets/${p.id}/`}><b>{p.data.dateAffichee}</b><span>{p.data.titre}{p.data.lieu && `, ${p.data.lieu}`}</span></a></li>
-            ))}
-          </ul>
-        ) : (
-          <p class="vide">Aucun rendez-vous annoncé pour l'instant.</p>
-        )}
-        <p>Les œuvres du nouveau monde se montrent lors d'événements, sur place, ensemble. Laissez votre adresse pour recevoir la date du prochain.</p>
-      </div>
-      <Lettre />
-    </div>
-  </section>
-
-  <section class="sec creme" aria-labelledby="t-asso">
-    <div class="in asso">
-      <div>
-        <h2 id="t-asso">L'association</h2>
-        <p class="chapeau">L'île de Délos fut jadis le nombril du monde. C'est là qu'Apollon, dieu des arts, est né. L'association Delos 31 tire son nom de ce lieu et se tourne vers le 31<sup>e</sup> siècle.</p>
-        <div class="actions"><a class="btn" href="/association/">Découvrir l'association</a><a class="btn contour" href="/contact/">Nous écrire</a></div>
-      </div>
-      <div>
-        <img class="chien2" src="/img/levrier-noir.png" alt="" width="120" height="34" />
-        <h3>Le comité</h3>
-        <ul class="comite">
-          {site.comite.map((m) => <li><span>{m.role}</span><b>{m.nom}</b></li>)}
-        </ul>
-      </div>
-    </div>
+    <h1>DELOS 31</h1>
+    <p>Delos 31 répond aux besoins de notre époque.<br />Notre association soutient un modèle artistique révolutionnaire.<br />L'art pour faire société.</p>
+    <div class="tampon"><Tampon couleur="noir" taille={176} /></div>
   </section>
 </Base>
 
 <style>
-  .hero { padding: 56px var(--g) 64px; }
-  .nom { font-weight: 700; font-stretch: 150%; line-height: 0.85; letter-spacing: -0.02em; white-space: nowrap; font-size: min(calc((100vw - 2 * var(--g)) / 7.2), 172px); }
-  .bas { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
-  .bas p { font-size: 1.56rem; line-height: 1.3; margin: 0; max-width: 30ch; }
-  .citation { margin: 0 0 56px; font: 700 clamp(1.95rem, 4.6vw, 3.81rem)/1.05 var(--titre); letter-spacing: -0.01em; max-width: 26ch; text-wrap: balance; }
-  .titre-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .titre-ligne a { font: 500 1rem/1 var(--titre); padding: 12px 0; }
-  .agenda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
-  .vide { font: 700 clamp(1.95rem, 4.6vw, 3.81rem)/1.05 var(--titre); color: var(--rose); letter-spacing: -0.01em; }
-  .rdv { list-style: none; margin: 0 0 24px; padding: 0; }
-  .rdv a { display: grid; gap: 4px; padding: 16px 0; border-top: 2px solid var(--creme); text-decoration: none; }
-  .rdv b { font: 700 1.95rem/1.1 var(--titre); color: var(--rose); }
-  .asso { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 64px; }
-  .chapeau { font-size: 1.25rem; line-height: 1.5; }
-  .chien2 { width: 120px; margin-bottom: 24px; }
-  .comite { list-style: none; padding: 0; margin: 0; }
-  .comite li { padding: 14px 0; border-top: 2px solid var(--noir); }
-  .comite li:last-child { border-bottom: 2px solid var(--noir); }
-  .comite span { display: block; font: 500 0.875rem/1.4 var(--titre); }
-  .comite b { font: 700 1.25rem/1.3 var(--titre); }
-  @media (max-width: 900px) { .bas, .agenda, .asso { grid-template-columns: 1fr; gap: 32px; } }
-  @media (max-width: 600px) { .hero { padding: 32px var(--g) 48px; } .bas p { font-size: 1.25rem; } }
+  .hero { position: relative; min-height: calc(100vh - 66px - 130px); display: grid; align-content: center; justify-items: center; text-align: center; padding: 64px var(--g) 120px; }
+  h1 { color: var(--carmin); font-size: clamp(3rem, 8vw, 5rem); font-weight: 700; line-height: 1; margin-bottom: 40px; }
+  .hero p { font: 700 clamp(1.1rem, 2vw, 1.5rem)/1.5 var(--titre); max-width: 40ch; }
+  .tampon { position: absolute; right: var(--g); bottom: 48px; }
+  @media (max-width: 760px) { .tampon { position: static; margin-top: 40px; } .hero { padding-bottom: 64px; } }
 </style>

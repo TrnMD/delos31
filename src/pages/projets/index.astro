@@ -1,19 +1,71 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import ProjetLigne from '../../components/ProjetLigne.astro';
-import { projetsAVenir, projetsPasses } from '../../data/projets';
-const aVenir = await projetsAVenir();
-const passes = await projetsPasses();
+import { projetsTries } from '../../data/projets';
+const projets = await projetsTries();
+const aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
+const types = [...new Set(projets.map((p) => p.data.type))];
+const filtres = [
+  { id: 'tout', texte: 'Tout' },
+  { id: 'passe', texte: 'Passées' },
+  { id: 'avenir', texte: 'À venir' },
+  ...types.map((t) => ({ id: `type:${t}`, texte: t })),
+];
 ---
 <Base titre="Projets" description="Expositions, performances et installations de Delos 31.">
-  <header class="entete-page"><div class="in"><h1>Projets</h1><p>Expositions, performances et installations. Les œuvres du nouveau monde se montrent lors d'événements, sur place, ensemble.</p></div></header>
-  {aVenir.length > 0 && (
-    <section class="sec" aria-labelledby="t-av"><div class="in"><h2 id="t-av">À venir</h2>{aVenir.map((p) => <ProjetLigne projet={p} />)}</div></section>
-  )}
-  <section class="sec" aria-labelledby="t-pa">
-    <div class="in">
-      <h2 id="t-pa">{aVenir.length > 0 ? 'Projets passés' : 'Tous les projets'}</h2>
-      {passes.map((p) => <ProjetLigne projet={p} />)}
-    </div>
-  </section>
+  <header class="entete-page"><div class="in"><p class="label">Index</p><h1>Projets</h1></div></header>
+  <div class="barre"><div class="in filtres" role="group" aria-label="Filtrer les projets">
+    {filtres.map((f, i) => <button type="button" class="filtre" data-filtre={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.texte}</button>)}
+  </div></div>
+  <ul class="grille">
+    {projets.map((p) => (
+      <li data-type={p.data.type} data-etat={p.data.date >= aujourdhui ? 'avenir' : 'passe'}>
+        <a href={`/projets/${p.id}/`}>
+          <Image src={p.data.image} alt={p.data.alt} widths={[600, 900]} sizes="(max-width: 760px) 100vw, 50vw" />
+          <div class="legende">
+            <div><h2>{p.data.titre}</h2><p>{p.data.type} — {p.data.lieu ?? p.data.dateAffichee}</p></div>
+            <span>{p.data.date.getFullYear()}</span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="vide" id="vide" hidden>Aucun projet pour ce filtre.</p>
 </Base>
+
+<style>
+  .entete-page { border-bottom-width: 1px; padding-bottom: 32px; }
+  .label { font: 400 0.875rem/1.4 var(--titre); margin: 0 0 8px; }
+  .barre { border-bottom: 1px solid var(--noir); padding: 24px var(--g); }
+  .filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtre { font: 400 1rem/1 var(--titre); min-height: 36px; padding: 0 16px; background: transparent; color: var(--noir); border: 1px solid var(--noir); cursor: pointer; }
+  .filtre[aria-pressed='true'] { background: var(--noir); color: var(--creme); }
+  .grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .grille li { border-right: 1px solid var(--noir); }
+  .grille li:nth-child(2n) { border-right: 0; }
+  .grille li[hidden] { display: none; }
+  .grille a { display: block; padding: 20px; text-decoration: none; }
+  .grille img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1); }
+  .legende { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; }
+  .legende h2 { font: 700 1.25rem/1.2 var(--titre); margin: 0 0 4px; }
+  .legende p { margin: 0; }
+  .grille a:hover h2 { text-decoration: underline; }
+  .vide { padding: 40px var(--g); }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } .grille li { border-right: 0; border-bottom: 1px solid var(--noir); } }
+</style>
+
+<script>
+  const boutons = document.querySelectorAll<HTMLButtonElement>('.filtre');
+  const items = document.querySelectorAll<HTMLElement>('.grille li');
+  const vide = document.getElementById('vide');
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.filtre ?? 'tout';
+    let n = 0;
+    items.forEach((li) => {
+      const ok = f === 'tout' || f === li.dataset.etat || f === `type:${li.dataset.type}`;
+      li.hidden = !ok; if (ok) n++;
+    });
+    if (vide) vide.hidden = n > 0;
+  }));
+</script>
