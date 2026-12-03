@@ -7,7 +7,7 @@ const c = couleur === 'creme' ? 'var(--creme)' : 'var(--noir)';
   <defs><path id={`rond-${couleur}`} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
   <circle cx="100" cy="100" r="96" fill="none" stroke={c} stroke-width="3.5" />
   <circle cx="100" cy="100" r="60" fill="none" stroke={c} stroke-width="1.5" />
-  <text font-family="Anybody Variable, sans-serif" font-size="12.5" font-weight="700" fill={c}>
+  <text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill={c}>
     <textPath href={`#rond-${couleur}`} textLength="452" lengthAdjust="spacing">ASSOCIATION RÉVOLUTIONNAIRE D'ART CONTEMPORAIN · DELOS 31 ·</textPath>
   </text>
   <image href={`/img/levrier-${couleur}.png`} x="52" y="86" width="96" height="27" />
