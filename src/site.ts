@@ -29,7 +29,7 @@ export const site = {
   comite: [
     { role: 'Président', nom: 'Alexis Faillant' },
     { role: 'Responsable artistique', nom: 'Anna Smith' },
-    { role: 'Responsable organisation', nom: 'Léo Pujol Dubreil' },
+    { role: 'Responsable évènement', nom: 'Léo Pujol Dubreil' },
     { role: 'Responsable trésorerie', nom: 'Mila Maurand' },
   ],
 };
