@@ -13,7 +13,7 @@ const filtres = [
 ];
 ---
 <Base titre="Projets" description="Expositions, performances et installations de Delos 31.">
-  <header class="bandeau"><img src="/img/levrier-dessin.png" alt="" width="945" height="243" /><h1>Projets</h1></header>
+  <header class="bandeau"><h1>Projets</h1></header>
   <div class="barre"><div class="in filtres" role="group" aria-label="Filtrer les projets">
     {filtres.map((f, i) => <button type="button" class="filtre" data-filtre={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.texte}</button>)}
   </div></div>
@@ -34,10 +34,9 @@ const filtres = [
 </Base>
 
 <style>
-  .bandeau { position: relative; overflow: hidden; min-height: clamp(220px, 26vw, 300px); border-bottom: 1px solid var(--noir); }
-  .bandeau img { position: absolute; left: -9%; top: 12%; width: min(62%, 760px); max-width: none; }
+  .bandeau { position: relative; overflow: hidden; min-height: clamp(160px, 18vw, 220px); border-bottom: 1px solid var(--noir); }
   .bandeau h1 { position: absolute; right: var(--g); bottom: 32px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--noir); font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; text-align: right; }
-  @media (max-width: 600px) { .bandeau img { width: 90%; left: -20%; top: 8%; } .bandeau { min-height: 200px; } }
+  @media (max-width: 600px) { .bandeau { min-height: 160px; } }
   .barre { border-bottom: 1px solid var(--noir); padding: 24px var(--g); }
   .filtres { display: flex; flex-wrap: wrap; gap: 8px; }
   .filtre { font: 400 1rem/1 var(--titre); min-height: 36px; padding: 0 16px; background: transparent; color: var(--noir); border: 1px solid var(--noir); cursor: pointer; }
