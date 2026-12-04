@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../site';
 ---
 <Base titre="Contact" description="Écrire à Delos 31 : proposer un projet, accueillir un événement, rejoindre l'association.">
-  <header class="entete-page"><div class="in"><p class="label">Écrire</p><h1>Contact</h1></div></header>
+  <header class="entete-page"><div class="in"><h1>Contact</h1></div></header>
   <section class="sec">
     <div class="in contact">
       <div>
@@ -25,7 +25,6 @@ import { site } from '../site';
 
 <style>
   .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
-  .label { font: 400 0.875rem/1.4 var(--titre); margin: 0 0 8px; }
   .entete-page { border-bottom-width: 1px; padding-bottom: 32px; }
   form { display: grid; gap: 24px; }
   @media (max-width: 900px) { .contact { grid-template-columns: 1fr; gap: 32px; } }
