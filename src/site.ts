@@ -11,7 +11,10 @@ export const site = {
   adhesionUrl: '',
 
   // Réseaux sociaux : ajoutez { nom: 'Instagram', url: 'https://instagram.com/...' }
-  reseaux: [] as { nom: string; url: string }[],
+  reseaux: [
+    { nom: 'Instagram', url: 'https://www.instagram.com/del0s31/' },
+    { nom: 'X', url: 'https://x.com/del0s31' },
+  ] as { nom: string; url: string }[],
 
   // Mentions légales
   legal: {
