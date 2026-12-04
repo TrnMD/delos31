@@ -4,29 +4,35 @@ export const site = {
   nom: 'Delos 31',
   description:
     "Delos 31, association révolutionnaire d'art contemporain à Paris. L'art pour faire société, de l'île d'Apollon jusqu'au 31e siècle.",
-  email: 'contact@delos31.fr',
+  email: 'bonjour@delos31.com',
   ville: 'Paris',
 
   // Lien vers la page d'adhésion HelloAsso (https://www.helloasso.com/associations/...)
   adhesionUrl: '',
 
+  // Lien vers la page de soutien / don HelloAsso (bandeau « Soutien » de la page Adhésion)
+  soutienUrl: '',
+
   // Réseaux sociaux : ajoutez { nom: 'Instagram', url: 'https://instagram.com/...' }
-  reseaux: [] as { nom: string; url: string }[],
+  reseaux: [
+    { nom: 'Instagram', url: 'https://www.instagram.com/del0s31/' },
+    { nom: 'X', url: 'https://x.com/del0s31' },
+  ] as { nom: string; url: string }[],
 
   // Mentions légales
   legal: {
-    siege: '', // adresse du siège social
-    rna: '', // numéro RNA (W751......)
+    siege: '17 rue Saint-Romain, 75006 Paris', // adresse du siège social
+    rna: 'W751286194', // numéro RNA
     directeurPublication: 'Alexis Faillant, président',
-    hebergeur: 'Netlify, Inc.',
-    hebergeurAdresse: '', // adresse postale de l'hébergeur (voir netlify.com)
-    hebergeurSite: 'https://www.netlify.com',
+    hebergeur: 'OVH SAS (OVHcloud)',
+    hebergeurAdresse: '2 rue Kellermann, 59100 Roubaix, France', // adresse postale de l'hébergeur
+    hebergeurSite: 'https://www.ovhcloud.com',
   },
 
   comite: [
     { role: 'Président', nom: 'Alexis Faillant' },
     { role: 'Responsable artistique', nom: 'Anna Smith' },
-    { role: 'Responsable organisation', nom: 'Léo Pujol Dubreil' },
+    { role: 'Responsable événement', nom: 'Léo Pujol Dubreil' },
     { role: 'Responsable trésorerie', nom: 'Mila Maurand' },
   ],
 };

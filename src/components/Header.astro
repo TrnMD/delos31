@@ -1,54 +1,28 @@
 ---
 const liens = [
-  { href: '/manifeste/', texte: 'Manifeste' },
-  { href: '/projets/', texte: 'Projets' },
   { href: '/association/', texte: 'Association' },
+  { href: '/projets/', texte: 'Projets' },
+  { href: '/adhesion/', texte: 'Adhésion' },
   { href: '/contact/', texte: 'Contact' },
 ];
 const chemin = Astro.url.pathname;
-const actif = (href: string) => chemin === href || chemin.startsWith(href);
+const actif = (href: string) => chemin.startsWith(href);
 ---
 <header class="nav">
   <a class="marque" href="/" aria-label="Delos 31, accueil" aria-current={chemin === '/' ? 'page' : undefined}>
-    <img src="/img/levrier-carmin.png" alt="" width="52" height="15" />DELOS 31
+    <img src="/img/levrier-carmin.png" alt="" width="64" height="18" />DELOS 31
   </a>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="liens">Menu</button>
-  <nav class="liens" id="liens" aria-label="Navigation principale">
+  <nav class="liens" aria-label="Navigation principale">
     {liens.map((l) => <a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.texte}</a>)}
   </nav>
 </header>
 
 <style>
-  .nav { position: sticky; top: 0; z-index: 20; background: var(--vert); display: flex; align-items: center; gap: 16px; padding: 12px var(--g); border-bottom: 2px solid var(--noir); }
-  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.125rem/1 var(--titre); font-stretch: 125%; padding: 8px 0; }
-  .marque img { width: 52px; }
-  .liens { display: flex; gap: 28px; margin-left: auto; font: 500 1rem/1 var(--titre); }
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--vert); display: flex; align-items: center; gap: 16px; padding: 12px var(--g); }
+  .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.125rem/1 var(--titre); padding: 8px 0; }
+  .marque img { width: 64px; }
+  .liens { display: flex; gap: 24px; margin-left: auto; font: 400 1rem/1 var(--titre); }
   .liens a { text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent; }
   .liens a:hover, .liens a[aria-current='page'] { border-color: var(--noir); }
-  .menu { display: none; margin-left: auto; font: 500 1rem/1 var(--titre); background: none; color: var(--noir); border: 2px solid var(--noir); min-height: 44px; padding: 0 14px; cursor: pointer; }
-  @media (max-width: 760px) {
-    .menu { display: block; }
-    .liens { display: none; position: fixed; inset: 66px 0 auto 0; flex-direction: column; gap: 0; background: var(--noir); padding: 8px var(--g) 24px; font-size: 1.56rem; font-stretch: 125%; }
-    .liens.ouvert { display: flex; }
-    .liens a { color: var(--creme); padding: 14px 0; border-bottom: 1px solid var(--gris-ligne); }
-    .liens a[aria-current='page'] { border-bottom-color: var(--rose); color: var(--rose); }
-    .liens :focus-visible { outline-color: var(--creme); }
-  }
+  @media (max-width: 480px) { .liens { gap: 14px; font-size: 0.9375rem; } .marque { font-size: 1rem; } .marque img { width: 48px; } }
 </style>
-
-<script>
-  const menu = document.getElementById('menu');
-  const liens = document.getElementById('liens');
-  if (menu && liens) {
-    const ferme = () => { liens.classList.remove('ouvert'); menu.setAttribute('aria-expanded', 'false'); };
-    menu.addEventListener('click', () => {
-      const ouvert = liens.classList.toggle('ouvert');
-      menu.setAttribute('aria-expanded', String(ouvert));
-      if (ouvert) liens.querySelector('a')?.focus();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && liens.classList.contains('ouvert')) { ferme(); menu.focus(); }
-    });
-    window.matchMedia('(min-width: 761px)').addEventListener('change', ferme);
-  }
-</script>

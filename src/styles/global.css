@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --vert: #4a9e63;
-  --noir: #142a36;
+  --noir: #010201;
   --carmin: #af231b;
   --creme: #f7f6f2;
   --ardoise: #292f3a;
@@ -41,6 +41,7 @@ sup { line-height: 0; }
 .carmin { background: var(--carmin); color: var(--creme); }
 .sombre { background: var(--noir); color: var(--creme); }
 .creme { background: var(--creme); }
+.entete-page h1, .bandeau h1 { text-transform: uppercase; font-size: clamp(2.44rem, 5vw, 3.81rem); line-height: 1.05; letter-spacing: 0; }
 .entete-page { padding: 64px var(--g) 48px; border-bottom: 2px solid var(--noir); }
 .entete-page p { font-size: 1.25rem; line-height: 1.5; margin: 1rem 0 0; }
 @media (max-width: 600px) { .sec { padding: 56px var(--g); } .entete-page { padding: 40px var(--g) 32px; } }

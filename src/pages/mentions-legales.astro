@@ -5,7 +5,7 @@ const L = site.legal;
 const aCompleter = 'à compléter';
 ---
 <Base titre="Mentions légales">
-  <header class="entete-page"><div class="in"><h1>Mentions légales</h1></div></header>
+  <header class="entete-page" data-ferme><div class="in tete"><h1>Mentions légales</h1><button type="button" class="btn contour" data-fermer>Fermer ×</button></div></header>
   <section class="sec creme">
     <div class="in prose">
       <h2>Éditeur du site</h2>
@@ -18,10 +18,23 @@ const aCompleter = 'à compléter';
       <h2>Hébergement</h2>
       <p>{L.hebergeur}{L.hebergeurAdresse && <>, {L.hebergeurAdresse}</>}<br /><a href={L.hebergeurSite}>{L.hebergeurSite.replace('https://', '')}</a></p>
       <h2>Propriété intellectuelle</h2>
-      <p>Les textes, photographies, le lévrier et le tampon de Delos 31 appartiennent à l'association et à leurs auteurs. Toute reproduction demande leur accord préalable.</p>
+      <p>Les textes, les photographies, le lévrier et le tampon de Delos 31 appartiennent à l'association et à leurs auteurs. Toute reproduction demande leur accord préalable.</p>
       <h2>Données personnelles</h2>
       <p>Voir la <a href="/confidentialite/">politique de confidentialité</a>.</p>
     </div>
   </section>
 </Base>
 <style>.prose h2 { font-size: 1.56rem; margin: 40px 0 8px; } .prose h2:first-child { margin-top: 0; }</style>
+<style>
+  .tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  [data-ferme] { cursor: pointer; }
+</style>
+<script>
+  // Un clic sur la partie verte du bandeau (ou sur « Fermer ») referme la page.
+  import { fermer } from '../scripts/fermer';
+  const bandeau = document.querySelector<HTMLElement>('[data-ferme]');
+  bandeau?.addEventListener('click', (e) => {
+    const cible = e.target as HTMLElement;
+    if (cible === bandeau || cible.classList.contains('tete') || cible.closest('[data-fermer]')) fermer();
+  });
+</script>

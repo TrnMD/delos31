@@ -3,29 +3,30 @@ import Base from '../layouts/Base.astro';
 import { site } from '../site';
 ---
 <Base titre="Contact" description="Écrire à Delos 31 : proposer un projet, accueillir un événement, rejoindre l'association.">
-  <header class="entete-page"><div class="in"><h1>Écrire à Delos 31</h1></div></header>
+  <header class="entete-page"><div class="in"><h1>Contact</h1></div></header>
   <section class="sec">
     <div class="in contact">
       <div>
-        <p class="chapeau">Artistes, lieux, municipalités, curieux : pour proposer un projet, accueillir un événement ou rejoindre l'association.</p>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.ville}</p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>{site.ville}, France</p>
       </div>
-      <form name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="adresse-postale" novalidate data-valider>
-        <input type="hidden" name="form-name" value="contact" />
+      <form name="contact" method="POST" action="/envoyer.php" novalidate data-valider>
+        <input type="hidden" name="formulaire" value="contact" />
         <p class="piege"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
         <div class="champ"><label for="c-nom">Nom</label><input id="c-nom" name="nom" autocomplete="name" required data-msg-vide="Indiquez votre nom." /><div class="err" id="e-c-nom" aria-live="polite"></div></div>
         <div class="champ"><label for="c-mail">E-mail</label><input id="c-mail" name="email" type="email" autocomplete="email" required data-msg-vide="Indiquez votre adresse e-mail." data-msg-invalide="Cette adresse e-mail n'est pas valide. Exemple : nom@domaine.fr" /><div class="err" id="e-c-mail" aria-live="polite"></div></div>
         <div class="champ"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="6" required data-msg-vide="Écrivez votre message."></textarea><div class="err" id="e-c-msg" aria-live="polite"></div></div>
         <p class="small">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite/">En savoir plus</a></p>
-        <div><button class="btn" type="submit">Envoyer le message</button></div>
+        <div><button class="btn" type="submit">Envoyer →</button></div>
       </form>
     </div>
   </section>
 </Base>
 
 <style>
+  .entete-page h1 { text-align: right; }
   .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
-  .chapeau { font-size: 1.25rem; line-height: 1.5; }
+  .entete-page { border-bottom-width: 1px; padding-bottom: 32px; }
   form { display: grid; gap: 24px; }
   @media (max-width: 900px) { .contact { grid-template-columns: 1fr; gap: 32px; } }
 </style>

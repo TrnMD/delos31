@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base titre="Adhésion" description="Adhérer à Delos 31 : soutenir les événements de l'association et y prendre part.">
+  <header class="entete-page carmin"><div class="in"><h1>Adhésion</h1></div></header>
+  <section class="sec">
+    <div class="in adh">
+      <div class="prose">
+        <p>Pour nous rejoindre, vous pouvez remplir ce formulaire. L'association vous répondra par mail.</p>
+        {site.adhesionUrl && <p><a class="btn" href={site.adhesionUrl} rel="noopener">Adhérer en ligne</a></p>}
+      </div>
+      <form name="adhesion" method="POST" action="/envoyer.php" novalidate data-valider>
+        <input type="hidden" name="formulaire" value="adhesion" />
+        <p class="piege"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="champ"><label for="a-nom">Nom</label><input id="a-nom" name="nom" autocomplete="name" required data-msg-vide="Indiquez votre nom." /><div class="err" id="e-a-nom" aria-live="polite"></div></div>
+        <div class="champ"><label for="a-mail">E-mail</label><input id="a-mail" name="email" type="email" autocomplete="email" required data-msg-vide="Indiquez votre adresse e-mail." data-msg-invalide="Cette adresse e-mail n'est pas valide. Exemple : nom@domaine.fr" /><div class="err" id="e-a-mail" aria-live="polite"></div></div>
+        <div class="champ"><label for="a-msg">Un mot sur vous (facultatif)</label><textarea id="a-msg" name="message" rows="4"></textarea></div>
+        <p class="small">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite/">En savoir plus</a></p>
+        <div><button class="btn" type="submit">Demander mon adhésion →</button></div>
+      </form>
+    </div>
+  </section>
+  {site.soutienUrl ? (
+    <a class="entete-page carmin soutien" href={site.soutienUrl} target="_blank" rel="noopener noreferrer">
+      <div class="in"><h2>Nous soutenir<span class="visuellement-cache"> (page HelloAsso, nouvel onglet)</span></h2></div>
+    </a>
+  ) : (
+    <div class="entete-page carmin soutien">
+      <div class="in"><h2>Nous soutenir</h2><p class="bientot">La page de soutien en ligne ouvre bientôt.</p></div>
+    </div>
+  )}
+</Base>
+
+<style>
+  .entete-page { border-bottom: 0; padding-bottom: 40px; }
+  .adh { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
+  .prose { margin: 0; }
+  form { display: grid; gap: 24px; }
+  .soutien { display: block; border-bottom: 0; text-decoration: none; }
+  .soutien h2 { font-size: clamp(2.44rem, 5vw, 3.81rem); line-height: 1.05; text-transform: uppercase; margin: 0; }
+  a.soutien:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .bientot { margin: 12px 0 0; }
+  @media (max-width: 900px) { .adh { grid-template-columns: 1fr; gap: 32px; } }
+</style>

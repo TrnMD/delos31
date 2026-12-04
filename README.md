@@ -8,19 +8,21 @@ La direction graphique est décrite dans [`DESIGN.md`](DESIGN.md).
 
 | Adresse | Contenu |
 |---|---|
-| `/` | Accueil : frise de Délos au 31e siècle, manifeste, projets récents, agenda, association |
-| `/manifeste/` | Texte intégral des manifestes, et le PDF |
-| `/projets/` | Tous les projets (à venir et passés) |
+| `/` | Accueil : titre, tampon, agenda et inscription aux événements |
+| `/projets/` | Tous les projets, avec filtres (Tout, Passées, À venir, types) |
 | `/projets/<nom>/` | Fiche d'un projet |
-| `/association/` | Présentation, comité, adhésion |
+| `/association/` | « Manifestes » : présentation, PDF des manifestes, comité |
+| `/adhesion/` | Demande d'adhésion et bandeau « Nous soutenir » (HelloAsso) |
 | `/contact/` | Formulaire de contact |
 | `/mentions-legales/`, `/confidentialite/` | Pages légales |
 
 ## Modifier le contenu
 
 ### Informations générales
-Tout est dans [`src/site.ts`](src/site.ts) : adresse e-mail, lien d'adhésion HelloAsso, réseaux sociaux,
-siège social, numéro RNA, comité. Une valeur vide masque l'élément sur le site.
+Tout est dans [`src/site.ts`](src/site.ts) : adresse e-mail, lien d'adhésion en ligne (`adhesionUrl`),
+lien du bandeau « Nous soutenir » (`soutienUrl`, page HelloAsso), réseaux sociaux (Instagram et X),
+siège social, numéro RNA, comité. Une valeur vide masque l'élément sur le site ; tant que `soutienUrl`
+est vide, le bandeau « Nous soutenir » affiche « ouvre bientôt ».
 
 ### Ajouter un projet
 1. Déposez la photo principale dans `src/content/projets/`, par exemple `mon-projet.jpg`.
@@ -48,8 +50,9 @@ Le texte de présentation, en paragraphes. **Gras**, *italique* et liens fonctio
 
 Les photos s'affichent en noir et blanc et sont optimisées automatiquement.
 
-### Le manifeste
-Le texte est dans `src/data/manifeste.html`, le PDF dans `public/manifestes-delos31.pdf`.
+### Les manifestes
+Le PDF est dans `public/manifestes-delos31.pdf` ; il se télécharge depuis la page Association.
+Le fichier `src/data/manifeste.html` (texte intégral) n'est plus affiché sur le site.
 
 ## Travailler sur l'ordinateur
 
@@ -65,25 +68,49 @@ npm run dev
 
 Le site s'ouvre sur http://localhost:4321. `npm run build` produit la version finale dans `dist/`.
 
-## Mise en ligne (Netlify, gratuit)
+## Mise en ligne (hébergement web OVHcloud)
 
-1. Créez un compte sur [netlify.com](https://www.netlify.com) avec votre compte GitHub.
-2. « Add new site » → « Import an existing project » → choisissez ce dépôt. Les réglages sont lus dans `netlify.toml`.
-3. Dans « Domain management », ajoutez `delos31.fr` et suivez les instructions DNS chez votre registraire.
-   Le HTTPS est activé automatiquement.
-4. Dans « Forms », activez la détection des formulaires, puis les notifications par e-mail vers
-   l'adresse du comité. Les formulaires `contact` et `lettre` (inscription à l'agenda) y apparaissent après la première mise en ligne.
+Le site est un dossier de fichiers statiques (`dist/`) plus un petit script PHP (`envoyer.php`)
+qui envoie par e-mail les messages des formulaires à `bonjour@delos31.com`.
 
-L'offre gratuite de Netlify suffit pour ce site (100 envois de formulaire par mois).
+1. Sur l'ordinateur, dans le dossier du projet :
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+2. Dans l'espace client OVHcloud, ouvrez l'hébergement web, rubrique « Multisite », et vérifiez que `delos31.com`
+   pointe vers le dossier racine (en général `www`).
+3. Envoyez **le contenu** du dossier `dist/` (pas le dossier lui-même) dans ce dossier racine, par FTP/SFTP
+   (rubrique « FTP - SSH » de l'espace client, ou un logiciel comme Cyberduck).
+   Pensez aux fichiers cachés : `.htaccess` et `_astro/.htaccess` sont indispensables (redirections, HTTPS, cache).
+4. Activez le certificat SSL de `delos31.com` (et de `delos31.fr`) (rubrique « Multisite » → « Certificat SSL ») et attendez quelques minutes.
+5. Pour `delos31.fr` : l'ajouter aussi comme domaine de l'hébergement vers le même dossier (le `.htaccess` le renvoie vers
+   `delos31.com`). Ne modifiez pas les enregistrements MX : ils servent à l'adresse e-mail.
+6. Testez : un message depuis `/contact/`, une demande depuis `/adhesion/`, une inscription depuis l'accueil.
+   Les trois arrivent dans la boîte `bonjour@delos31.com`.
+
+À chaque modification du site : `npm run build`, puis renvoyer `dist/`.
+
+### Réglages de l'envoi (envoyer.php)
+En tête du fichier `public/envoyer.php` : `DESTINATAIRE` (qui reçoit les messages) et `EXPEDITEUR`
+(adresse d'envoi). Une seule boîte est nécessaire : `bonjour@delos31.com`. L'adresse d'envoi `formulaire@delos31.com`
+n'a pas besoin d'exister comme boîte, mais son domaine doit être celui de l'hébergement OVHcloud.
+Si les mails n'arrivent pas, regardez d'abord les courriers indésirables, puis essayez `EXPEDITEUR = 'bonjour@delos31.com'`. Les réponses partent toujours vers la personne : son adresse est dans « Répondre à ».
+En local (`npm run dev`), les formulaires ne s'envoient pas : le PHP n'y tourne pas.
 
 ## Avant l'ouverture
 
-- [ ] Acheter `delos31.fr` au nom de l'association et créer `contact@delos31.fr`
-- [ ] Remplir le siège social, le numéro RNA et l'adresse de l'hébergeur dans `src/site.ts`
-- [ ] Ajouter le lien HelloAsso et les réseaux sociaux dans `src/site.ts`
-- [ ] Écrire les textes et les artistes des projets
-- [ ] Brancher les notifications de formulaires dans Netlify
+- [x] Noms de domaine `delos31.fr` et `delos31.com` achetés chez OVHcloud
+- [ ] Créer la boîte e-mail `bonjour@delos31.com` (la seule boîte nécessaire : elle reçoit tout, y compris les formulaires)
+- [x] Siège social, numéro RNA et hébergeur renseignés dans `src/site.ts` (à relire)
+- [ ] Ajouter les liens HelloAsso (`adhesionUrl` et `soutienUrl`) dans `src/site.ts` (Instagram et X sont déjà renseignés)
+- [ ] Tester les trois formulaires après la mise en ligne (voir « Mise en ligne », étape 6)
 - [ ] Déclarer le site dans Google Search Console (le plan du site est `/sitemap-index.xml`)
 
-L'agenda est calculé au moment de la mise en ligne : un projet daté dans le futur apparaît dans « À venir »,
-puis passe dans les projets passés à la mise à jour suivante du site.
+L'agenda de l'accueil est calculé à chaque `npm run build` : un projet daté dans le futur y apparaît ;
+il en disparaît à la mise à jour suivante du site, une fois sa date passée.
