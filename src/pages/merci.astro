@@ -10,13 +10,6 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 </Base>
-<script>
-  if (new URLSearchParams(location.search).get('f') === 'lettre') {
-    const t = document.getElementById('titre'), p = document.getElementById('texte');
-    if (t) t.textContent = 'Inscription enregistrée.';
-    if (p) p.textContent = 'Vous recevrez la date du prochain événement par e-mail.';
-  }
-</script>
 <style>
   h1 { margin-bottom: 1rem; }
   .chapeau { font-size: 1.25rem; line-height: 1.5; margin-bottom: 2rem; }
