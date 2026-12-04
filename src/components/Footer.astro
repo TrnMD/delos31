@@ -28,16 +28,11 @@ import { site } from '../site';
 </style>
 
 <script>
-  // Sur la page Mentions légales ou Confidentialité, un nouveau clic sur le même lien « ferme » la page :
-  // retour à la page précédente du site, ou à l'accueil si on est arrivé directement.
+  // Sur Mentions légales ou Confidentialité, un nouveau clic sur le même lien « ferme » la page.
+  import { fermer } from '../scripts/fermer';
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-bascule]')) {
     if (a.pathname !== location.pathname) continue;
     a.setAttribute('aria-current', 'page');
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      const memeSite = document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname;
-      if (memeSite && history.length > 1) history.back();
-      else location.href = '/';
-    });
+    a.addEventListener('click', (e) => { e.preventDefault(); fermer(); });
   }
 </script>

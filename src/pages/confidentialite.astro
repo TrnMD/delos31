@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../site';
 ---
 <Base titre="Confidentialité">
-  <header class="entete-page"><div class="in"><h1>Confidentialité</h1></div></header>
+  <header class="entete-page" data-ferme><div class="in tete"><h1>Confidentialité</h1><button type="button" class="btn contour" data-fermer>Fermer ×</button></div></header>
   <section class="sec creme">
     <div class="in prose">
       <h2>Ce que nous collectons</h2>
@@ -22,3 +22,16 @@ import { site } from '../site';
   </section>
 </Base>
 <style>.prose h2 { font-size: 1.56rem; margin: 40px 0 8px; } .prose h2:first-child { margin-top: 0; }</style>
+<style>
+  .tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  [data-ferme] { cursor: pointer; }
+</style>
+<script>
+  // Un clic sur la partie verte du bandeau (ou sur « Fermer ») referme la page.
+  import { fermer } from '../scripts/fermer';
+  const bandeau = document.querySelector<HTMLElement>('[data-ferme]');
+  bandeau?.addEventListener('click', (e) => {
+    const cible = e.target as HTMLElement;
+    if (cible === bandeau || cible.classList.contains('tete') || cible.closest('[data-fermer]')) fermer();
+  });
+</script>
