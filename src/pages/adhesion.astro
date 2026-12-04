@@ -14,8 +14,8 @@ import { site } from '../site';
           <p>L'adhésion en ligne ouvre bientôt. En attendant, remplissez le formulaire : l'association vous répondra par e-mail.</p>
         )}
       </div>
-      <form name="adhesion" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="adresse-postale" novalidate data-valider>
-        <input type="hidden" name="form-name" value="adhesion" />
+      <form name="adhesion" method="POST" action="/envoyer.php" novalidate data-valider>
+        <input type="hidden" name="formulaire" value="adhesion" />
         <p class="piege"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
         <div class="champ"><label for="a-nom">Nom</label><input id="a-nom" name="nom" autocomplete="name" required data-msg-vide="Indiquez votre nom." /><div class="err" id="e-a-nom" aria-live="polite"></div></div>
         <div class="champ"><label for="a-mail">E-mail</label><input id="a-mail" name="email" type="email" autocomplete="email" required data-msg-vide="Indiquez votre adresse e-mail." data-msg-invalide="Cette adresse e-mail n'est pas valide. Exemple : nom@domaine.fr" /><div class="err" id="e-a-mail" aria-live="polite"></div></div>

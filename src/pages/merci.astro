@@ -11,10 +11,14 @@ import Base from '../layouts/Base.astro';
   </section>
 </Base>
 <script>
-  if (new URLSearchParams(location.search).get('f') === 'lettre') {
-    const t = document.getElementById('titre'), p = document.getElementById('texte');
+  const f = new URLSearchParams(location.search).get('f');
+  const t = document.getElementById('titre'), p = document.getElementById('texte');
+  if (f === 'lettre') {
     if (t) t.textContent = 'Inscription enregistrée.';
     if (p) p.textContent = 'Vous recevrez la date du prochain événement par e-mail.';
+  } else if (f === 'adhesion') {
+    if (t) t.textContent = 'Demande envoyée.';
+    if (p) p.textContent = "Merci. L'association vous répondra par e-mail pour finaliser votre adhésion.";
   }
 </script>
 <style>

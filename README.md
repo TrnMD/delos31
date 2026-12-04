@@ -68,26 +68,48 @@ npm run dev
 
 Le site s'ouvre sur http://localhost:4321. `npm run build` produit la version finale dans `dist/`.
 
-## Mise en ligne (Netlify, gratuit)
+## Mise en ligne (hébergement web OVHcloud)
 
-1. Créez un compte sur [netlify.com](https://www.netlify.com) avec votre compte GitHub.
-2. « Add new site » → « Import an existing project » → choisissez ce dépôt. Les réglages sont lus dans `netlify.toml`.
-3. Dans « Domain management », ajoutez `delos31.fr` (principal) et `delos31.com` (qui y est redirigé), puis suivez les instructions DNS
-   dans l'espace OVHcloud, où les deux noms de domaine ont été achetés. Ne touchez pas aux enregistrements MX de `delos31.com` : ils servent à l'adresse e-mail `bonjour@delos31.com`.
-   Le HTTPS est activé automatiquement.
-4. Dans « Forms », activez la détection des formulaires, puis les notifications par e-mail vers
-   l'adresse du comité. Les formulaires `contact`, `adhesion` et `lettre` (inscription à l'agenda) y apparaissent après la première mise en ligne.
+Le site est un dossier de fichiers statiques (`dist/`) plus un petit script PHP (`envoyer.php`)
+qui envoie par e-mail les messages des formulaires à `bonjour@delos31.com`.
 
-L'offre gratuite de Netlify suffit pour ce site (100 envois de formulaire par mois).
+1. Sur l'ordinateur, dans le dossier du projet :
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+2. Dans l'espace client OVHcloud, ouvrez l'hébergement web, rubrique « Multisite », et vérifiez que `delos31.fr`
+   pointe vers le dossier racine (en général `www`).
+3. Envoyez **le contenu** du dossier `dist/` (pas le dossier lui-même) dans ce dossier racine, par FTP/SFTP
+   (rubrique « FTP - SSH » de l'espace client, ou un logiciel comme Cyberduck).
+   Pensez aux fichiers cachés : `.htaccess` et `_astro/.htaccess` sont indispensables (redirections, HTTPS, cache).
+4. Activez le certificat SSL de `delos31.fr` (rubrique « Multisite » → « Certificat SSL ») et attendez quelques minutes.
+5. Pour `delos31.com` : soit l'ajouter comme domaine de l'hébergement vers le même dossier (le `.htaccess` le renvoie vers
+   `delos31.fr`), soit créer une redirection dans la zone DNS. Ne modifiez pas les enregistrements MX : ils servent à l'adresse e-mail.
+6. Testez : un message depuis `/contact/`, une demande depuis `/adhesion/`, une inscription depuis l'accueil.
+   Les trois arrivent dans la boîte `bonjour@delos31.com`.
+
+À chaque modification du site : `npm run build`, puis renvoyer `dist/`.
+
+### Réglages de l'envoi (envoyer.php)
+En tête du fichier `public/envoyer.php` : `DESTINATAIRE` (qui reçoit les messages) et `EXPEDITEUR`
+(adresse d'envoi). OVHcloud n'accepte d'envoyer que depuis une adresse d'un domaine de l'hébergement :
+gardez une adresse en `@delos31.fr`. Si les mails n'arrivent pas, regardez d'abord les courriers indésirables.
+En local (`npm run dev`), les formulaires ne s'envoient pas : le PHP n'y tourne pas.
 
 ## Avant l'ouverture
 
-- [ ] Acheter `delos31.fr` au nom de l'association et créer `bonjour@delos31.com`
+- [x] Noms de domaine `delos31.fr` et `delos31.com` achetés chez OVHcloud
+- [ ] Créer la boîte e-mail `bonjour@delos31.com` et l'adresse d'envoi `formulaire@delos31.fr`
 - [x] Siège social, numéro RNA et hébergeur renseignés dans `src/site.ts` (à relire)
 - [ ] Ajouter les liens HelloAsso (`adhesionUrl` et `soutienUrl`) dans `src/site.ts` (Instagram et X sont déjà renseignés)
-- [ ] Écrire les textes et les artistes des projets
-- [ ] Brancher les notifications de formulaires dans Netlify
+- [ ] Tester les trois formulaires après la mise en ligne (voir « Mise en ligne », étape 6)
 - [ ] Déclarer le site dans Google Search Console (le plan du site est `/sitemap-index.xml`)
 
-L'agenda est calculé au moment de la mise en ligne : un projet daté dans le futur apparaît dans « À venir »,
-puis passe dans les projets passés à la mise à jour suivante du site.
+L'agenda de l'accueil est calculé à chaque `npm run build` : un projet daté dans le futur y apparaît ;
+il en disparaît à la mise à jour suivante du site, une fois sa date passée.

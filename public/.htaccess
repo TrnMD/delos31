@@ -1,0 +1,35 @@
+# Réglages du site chez OVHcloud (serveur Apache).
+# Équivalent de l'ancien netlify.toml : redirections, en-têtes de sécurité, cache.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Tous les noms (www.delos31.fr, delos31.com, www.delos31.com) renvoient vers https://delos31.fr
+  RewriteCond %{HTTP_HOST} !^delos31\.fr$ [NC]
+  RewriteRule ^(.*)$ https://delos31.fr/$1 [R=301,L]
+
+  # http -> https
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^(.*)$ https://delos31.fr/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Images et PDF : cache d'une journée (les fichiers de _astro/ ont leur propre règle)
+  <FilesMatch "\.(webp|png|jpg|svg|pdf)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # Pages : toujours revérifiées
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

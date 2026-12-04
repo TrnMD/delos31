@@ -10,8 +10,8 @@ import { site } from '../site';
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
         <p>{site.ville}, France</p>
       </div>
-      <form name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="adresse-postale" novalidate data-valider>
-        <input type="hidden" name="form-name" value="contact" />
+      <form name="contact" method="POST" action="/envoyer.php" novalidate data-valider>
+        <input type="hidden" name="formulaire" value="contact" />
         <p class="piege"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
         <div class="champ"><label for="c-nom">Nom</label><input id="c-nom" name="nom" autocomplete="name" required data-msg-vide="Indiquez votre nom." /><div class="err" id="e-c-nom" aria-live="polite"></div></div>
         <div class="champ"><label for="c-mail">E-mail</label><input id="c-mail" name="email" type="email" autocomplete="email" required data-msg-vide="Indiquez votre adresse e-mail." data-msg-invalide="Cette adresse e-mail n'est pas valide. Exemple : nom@domaine.fr" /><div class="err" id="e-c-mail" aria-live="polite"></div></div>
