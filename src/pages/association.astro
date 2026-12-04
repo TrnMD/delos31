@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import { site } from '../site';
 ---
 <Base titre="Association" description="Delos 31 tire son nom de l'île de Délos, où naquit Apollon, et se tourne vers le 31e siècle. Présentation, manifestes et comité.">
-  <header class="entete-page"><div class="in"><p class="label">Présentation et manifestes</p><h1>Association</h1></div></header>
-  <section class="sec carmin">
+  <header class="entete-page carmin"><div class="in"><h1>Présentation du manifeste</h1></div></header>
+  <section class="sec">
     <div class="in prose">
       <p>L'île de Délos fut jadis le nombril du monde. C'est là qu'Apollon, dieu des arts, est né. L'association Delos 31 tire son nom de ce lieu et se tourne vers le 31<sup>e</sup> siècle. Nous voulons créer des expositions signifiantes, capables de replacer l'art au centre de nos vies jusqu'au prochain millénaire.</p>
       <p>L'association part d'une conviction : l'art doit devenir notre ciment social. Nous défendons un modèle artistique fondé sur la diffusion et la lisibilité des œuvres. Delos 31 trouvera des nouveaux modèles d'exposition et bâtira des lieux inédits. La société post-contemporaine s'y décidera.</p>
@@ -22,8 +22,7 @@ import { site } from '../site';
 </Base>
 
 <style>
-  .entete-page { border-bottom-width: 1px; padding-bottom: 32px; }
-  .label { font: 400 0.875rem/1.4 var(--titre); margin: 0 0 8px; }
+  .entete-page { border-bottom-width: 1px; padding-bottom: 40px; }
   .prose { max-width: 800px; margin: 0; }
   .prose p { max-width: none; margin-bottom: 2rem; }
   .comite-sec { border-top: 1px solid var(--noir); padding: 48px var(--g) 64px; }
