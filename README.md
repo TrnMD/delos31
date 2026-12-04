@@ -81,7 +81,7 @@ L'offre gratuite de Netlify suffit pour ce site (100 envois de formulaire par mo
 
 ## Avant l'ouverture
 
-- [ ] Acheter `delos31.fr` au nom de l'association et créer `contact@delos31.fr`
+- [ ] Acheter `delos31.fr` au nom de l'association et créer `bonjour@delos31.com`
 - [ ] Remplir le siège social, le numéro RNA et l'adresse de l'hébergeur dans `src/site.ts`
 - [ ] Ajouter les liens HelloAsso (`adhesionUrl` et `soutienUrl`) dans `src/site.ts` (Instagram et X sont déjà renseignés)
 - [ ] Écrire les textes et les artistes des projets

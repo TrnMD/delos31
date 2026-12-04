@@ -4,7 +4,7 @@ export const site = {
   nom: 'Delos 31',
   description:
     "Delos 31, association révolutionnaire d'art contemporain à Paris. L'art pour faire société, de l'île d'Apollon jusqu'au 31e siècle.",
-  email: 'contact@delos31.fr',
+  email: 'bonjour@delos31.com',
   ville: 'Paris',
 
   // Lien vers la page d'adhésion HelloAsso (https://www.helloasso.com/associations/...)
