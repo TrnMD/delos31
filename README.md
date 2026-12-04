@@ -8,19 +8,21 @@ La direction graphique est décrite dans [`DESIGN.md`](DESIGN.md).
 
 | Adresse | Contenu |
 |---|---|
-| `/` | Accueil : frise de Délos au 31e siècle, manifeste, projets récents, agenda, association |
-| `/manifeste/` | Texte intégral des manifestes, et le PDF |
-| `/projets/` | Tous les projets (à venir et passés) |
+| `/` | Accueil : titre, tampon, agenda et inscription aux événements |
+| `/projets/` | Tous les projets, avec filtres (Tout, Passées, À venir, types) |
 | `/projets/<nom>/` | Fiche d'un projet |
-| `/association/` | Présentation, comité, adhésion |
+| `/association/` | « Manifestes » : présentation, PDF des manifestes, comité |
+| `/adhesion/` | Demande d'adhésion et bandeau « Nous soutenir » (HelloAsso) |
 | `/contact/` | Formulaire de contact |
 | `/mentions-legales/`, `/confidentialite/` | Pages légales |
 
 ## Modifier le contenu
 
 ### Informations générales
-Tout est dans [`src/site.ts`](src/site.ts) : adresse e-mail, lien d'adhésion HelloAsso, réseaux sociaux,
-siège social, numéro RNA, comité. Une valeur vide masque l'élément sur le site.
+Tout est dans [`src/site.ts`](src/site.ts) : adresse e-mail, lien d'adhésion en ligne (`adhesionUrl`),
+lien du bandeau « Nous soutenir » (`soutienUrl`, page HelloAsso), réseaux sociaux (Instagram et X),
+siège social, numéro RNA, comité. Une valeur vide masque l'élément sur le site ; tant que `soutienUrl`
+est vide, le bandeau « Nous soutenir » affiche « ouvre bientôt ».
 
 ### Ajouter un projet
 1. Déposez la photo principale dans `src/content/projets/`, par exemple `mon-projet.jpg`.
@@ -48,8 +50,9 @@ Le texte de présentation, en paragraphes. **Gras**, *italique* et liens fonctio
 
 Les photos s'affichent en noir et blanc et sont optimisées automatiquement.
 
-### Le manifeste
-Le texte est dans `src/data/manifeste.html`, le PDF dans `public/manifestes-delos31.pdf`.
+### Les manifestes
+Le PDF est dans `public/manifestes-delos31.pdf` ; il se télécharge depuis la page Association.
+Le fichier `src/data/manifeste.html` (texte intégral) n'est plus affiché sur le site.
 
 ## Travailler sur l'ordinateur
 
@@ -72,7 +75,7 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit la version fi
 3. Dans « Domain management », ajoutez `delos31.fr` et suivez les instructions DNS chez votre registraire.
    Le HTTPS est activé automatiquement.
 4. Dans « Forms », activez la détection des formulaires, puis les notifications par e-mail vers
-   l'adresse du comité. Les formulaires `contact` et `lettre` (inscription à l'agenda) y apparaissent après la première mise en ligne.
+   l'adresse du comité. Les formulaires `contact`, `adhesion` et `lettre` (inscription à l'agenda) y apparaissent après la première mise en ligne.
 
 L'offre gratuite de Netlify suffit pour ce site (100 envois de formulaire par mois).
 
@@ -80,7 +83,7 @@ L'offre gratuite de Netlify suffit pour ce site (100 envois de formulaire par mo
 
 - [ ] Acheter `delos31.fr` au nom de l'association et créer `contact@delos31.fr`
 - [ ] Remplir le siège social, le numéro RNA et l'adresse de l'hébergeur dans `src/site.ts`
-- [ ] Ajouter le lien HelloAsso et les réseaux sociaux dans `src/site.ts`
+- [ ] Ajouter les liens HelloAsso (`adhesionUrl` et `soutienUrl`) dans `src/site.ts` (Instagram et X sont déjà renseignés)
 - [ ] Écrire les textes et les artistes des projets
 - [ ] Brancher les notifications de formulaires dans Netlify
 - [ ] Déclarer le site dans Google Search Console (le plan du site est `/sitemap-index.xml`)
