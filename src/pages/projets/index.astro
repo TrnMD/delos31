@@ -13,7 +13,7 @@ const filtres = [
 ];
 ---
 <Base titre="Projets" description="Expositions, performances et installations de Delos 31.">
-  <header class="entete-page"><div class="in"><p class="label">Index</p><h1>Projets</h1></div></header>
+  <header class="bandeau"><h1>Projets</h1></header>
   <div class="barre"><div class="in filtres" role="group" aria-label="Filtrer les projets">
     {filtres.map((f, i) => <button type="button" class="filtre" data-filtre={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.texte}</button>)}
   </div></div>
@@ -34,8 +34,8 @@ const filtres = [
 </Base>
 
 <style>
-  .entete-page { border-bottom-width: 1px; padding-bottom: 32px; }
-  .label { font: 400 0.875rem/1.4 var(--titre); margin: 0 0 8px; }
+  .bandeau { display: grid; place-items: center; min-height: clamp(220px, 32vw, 360px); padding: 40px var(--g); border-bottom: 1px solid var(--noir); background: var(--vert) url('/img/levrier-dessin.png') center / min(88%, 880px) auto no-repeat; }
+  .bandeau h1 { color: var(--creme); text-align: center; font-size: clamp(3rem, 9vw, 6rem); }
   .barre { border-bottom: 1px solid var(--noir); padding: 24px var(--g); }
   .filtres { display: flex; flex-wrap: wrap; gap: 8px; }
   .filtre { font: 400 1rem/1 var(--titre); min-height: 36px; padding: 0 16px; background: transparent; color: var(--noir); border: 1px solid var(--noir); cursor: pointer; }
