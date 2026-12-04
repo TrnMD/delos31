@@ -24,9 +24,9 @@ export const site = {
     siege: '17 rue Saint-Romain, 75006 Paris', // adresse du siège social
     rna: 'W751286194', // numéro RNA
     directeurPublication: 'Alexis Faillant, président',
-    hebergeur: 'Netlify, Inc.',
-    hebergeurAdresse: '512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis', // adresse postale de l'hébergeur
-    hebergeurSite: 'https://www.netlify.com',
+    hebergeur: 'OVH SAS (OVHcloud)',
+    hebergeurAdresse: '2 rue Kellermann, 59100 Roubaix, France', // adresse postale de l'hébergeur
+    hebergeurSite: 'https://www.ovhcloud.com',
   },
 
   comite: [
