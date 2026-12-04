@@ -14,7 +14,7 @@ import { site } from '../site';
       )}
     </div>
   </div>
-  <p class="in legal small"><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
+  <p class="in legal small"><a href="/mentions-legales/" data-bascule>Mentions légales</a> · <a href="/confidentialite/" data-bascule>Confidentialité</a></p>
 </footer>
 
 <style>
@@ -26,3 +26,18 @@ import { site } from '../site';
   .legal { margin: 32px auto 0; opacity: 0.8; }
   @media (max-width: 760px) { .fp { grid-template-columns: 1fr; gap: 20px; } }
 </style>
+
+<script>
+  // Sur la page Mentions légales ou Confidentialité, un nouveau clic sur le même lien « ferme » la page :
+  // retour à la page précédente du site, ou à l'accueil si on est arrivé directement.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-bascule]')) {
+    if (a.pathname !== location.pathname) continue;
+    a.setAttribute('aria-current', 'page');
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const memeSite = document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname;
+      if (memeSite && history.length > 1) history.back();
+      else location.href = '/';
+    });
+  }
+</script>
