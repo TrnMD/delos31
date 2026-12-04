@@ -24,9 +24,9 @@ export const site = {
     siege: '', // adresse du siège social
     rna: '', // numéro RNA (W751......)
     directeurPublication: 'Alexis Faillant, président',
-    hebergeur: 'Netlify, Inc.',
-    hebergeurAdresse: '', // adresse postale de l'hébergeur (voir netlify.com)
-    hebergeurSite: 'https://www.netlify.com',
+    hebergeur: 'OVH SAS (OVHcloud)',
+    hebergeurAdresse: '2 rue Kellermann, 59100 Roubaix, France', // adresse postale de l'hébergeur
+    hebergeurSite: 'https://www.ovhcloud.com',
   },
 
   comite: [
