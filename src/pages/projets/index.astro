@@ -34,9 +34,9 @@ const filtres = [
 </Base>
 
 <style>
-  .bandeau { position: relative; overflow: hidden; min-height: clamp(160px, 18vw, 220px); border-bottom: 1px solid var(--noir); }
-  .bandeau h1 { position: absolute; right: var(--g); bottom: 32px; color: var(--noir); text-align: right; }
-  @media (max-width: 600px) { .bandeau { min-height: 160px; } }
+  .bandeau { padding: 64px var(--g) 39px; border-bottom: 1px solid var(--noir); }
+  .bandeau h1 { color: var(--noir); text-align: right; max-width: 1240px; margin: 0 auto; }
+  @media (max-width: 600px) { .bandeau { padding: 40px var(--g) 39px; } }
   .barre { border-bottom: 1px solid var(--noir); padding: 24px var(--g); }
   .filtres { display: flex; flex-wrap: wrap; gap: 8px; }
   .filtre { font: 400 1rem/1 var(--titre); min-height: 36px; padding: 0 16px; background: transparent; color: var(--noir); border: 1px solid var(--noir); cursor: pointer; }
