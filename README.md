@@ -98,14 +98,16 @@ npm run build
 
 ### Réglages de l'envoi (envoyer.php)
 En tête du fichier `public/envoyer.php` : `DESTINATAIRE` (qui reçoit les messages) et `EXPEDITEUR`
-(adresse d'envoi). OVHcloud n'accepte d'envoyer que depuis une adresse d'un domaine de l'hébergement :
-gardez une adresse en `@delos31.fr`. Si les mails n'arrivent pas, regardez d'abord les courriers indésirables.
+(adresse d'envoi). Une seule boîte est nécessaire : `bonjour@delos31.com`. L'adresse d'envoi `formulaire@delos31.fr`
+n'a pas besoin d'exister comme boîte, mais son domaine doit être celui de l'hébergement OVHcloud.
+Si les mails n'arrivent pas, regardez d'abord les courriers indésirables, puis essayez `EXPEDITEUR = 'bonjour@delos31.com'`
+(possible si `delos31.com` est aussi ajouté à l'hébergement). Les réponses partent toujours vers la personne : son adresse est dans « Répondre à ».
 En local (`npm run dev`), les formulaires ne s'envoient pas : le PHP n'y tourne pas.
 
 ## Avant l'ouverture
 
 - [x] Noms de domaine `delos31.fr` et `delos31.com` achetés chez OVHcloud
-- [ ] Créer la boîte e-mail `bonjour@delos31.com` et l'adresse d'envoi `formulaire@delos31.fr`
+- [ ] Créer la boîte e-mail `bonjour@delos31.com` (la seule boîte nécessaire : elle reçoit tout, y compris les formulaires)
 - [x] Siège social, numéro RNA et hébergeur renseignés dans `src/site.ts` (à relire)
 - [ ] Ajouter les liens HelloAsso (`adhesionUrl` et `soutienUrl`) dans `src/site.ts` (Instagram et X sont déjà renseignés)
 - [ ] Tester les trois formulaires après la mise en ligne (voir « Mise en ligne », étape 6)

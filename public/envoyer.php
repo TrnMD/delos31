@@ -4,7 +4,8 @@
 
 // ----- Réglages à modifier si besoin ---------------------------------------
 const DESTINATAIRE = 'bonjour@delos31.com';   // reçoit les messages
-const EXPEDITEUR   = 'formulaire@delos31.fr'; // doit appartenir à un domaine de l'hébergement OVHcloud
+const EXPEDITEUR   = 'formulaire@delos31.fr'; // domaine de l'hébergement OVHcloud ; n'a pas besoin d'exister comme boîte
+// Si les mails n'arrivent pas, essayez : 'bonjour@delos31.com' (si ce domaine est ajouté à l'hébergement).
 // ---------------------------------------------------------------------------
 
 mb_internal_encoding('UTF-8');
