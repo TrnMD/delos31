@@ -29,9 +29,7 @@ const aTexte = (projet.body ?? '').trim().length > 0;
           {d.lieu && <><dt>Lieu</dt><dd>{d.lieu}</dd></>}
           {d.artistes.length > 0 && <><dt>Artistes</dt><dd>{d.artistes.join(', ')}</dd></>}
         </dl>
-        <div class="prose">
-          {aTexte ? <Content /> : <p>La présentation de ce projet sera bientôt publiée. Pour en savoir plus, <a href="/contact/">écrivez-nous</a>.</p>}
-        </div>
+        {aTexte && <div class="prose"><Content /></div>}
       </div>
       {d.galerie.length > 0 && (
         <div class="in galerie">
