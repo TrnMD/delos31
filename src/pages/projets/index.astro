@@ -7,8 +7,6 @@ const aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
 const types = [...new Set(projets.map((p) => p.data.type))];
 const filtres = [
   { id: 'tout', texte: 'Tout' },
-  { id: 'passe', texte: 'Passées' },
-  { id: 'avenir', texte: 'À venir' },
   ...types.map((t) => ({ id: `type:${t}`, texte: t })),
 ];
 ---
