@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tampon from '../components/Tampon.astro';
+import Lettre from '../components/Lettre.astro';
+import { projetsAVenir } from '../data/projets';
+const aVenir = await projetsAVenir();
 ---
 <Base>
   <section class="hero">
@@ -8,10 +11,35 @@ import Tampon from '../components/Tampon.astro';
     <p>Delos 31 répond aux besoins de notre époque.<br />Notre association soutient un modèle artistique révolutionnaire.<br />L'art pour faire société.</p>
     <div class="tampon"><Tampon couleur="noir" taille={176} /></div>
   </section>
+
+  <section class="sec sombre" id="agenda" aria-labelledby="t-ag">
+    <div class="in agenda">
+      <div>
+        <h2 id="t-ag">Agenda</h2>
+        {aVenir.length > 0 ? (
+          <ul class="rdv">
+            {aVenir.map((p) => (
+              <li><a href={`/projets/${p.id}/`}><b>{p.data.dateAffichee}</b><span>{p.data.titre}{p.data.lieu && `, ${p.data.lieu}`}</span></a></li>
+            ))}
+          </ul>
+        ) : (
+          <p class="vide">Aucun rendez-vous annoncé pour l'instant.</p>
+        )}
+        <p>Les œuvres du nouveau monde se montrent lors d'événements, sur place, ensemble. Laissez votre adresse pour recevoir la date du prochain.</p>
+      </div>
+      <Lettre />
+    </div>
+  </section>
 </Base>
 
 <style>
-  .hero { position: relative; min-height: calc(100vh - 66px - 130px); display: grid; align-content: center; justify-items: center; text-align: center; padding: 64px var(--g) 120px; }
+  .agenda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .vide { font: 700 clamp(1.95rem, 4.6vw, 3.81rem)/1.05 var(--titre); color: var(--rose); letter-spacing: -0.01em; }
+  .rdv { list-style: none; margin: 0 0 24px; padding: 0; }
+  .rdv a { display: grid; gap: 4px; padding: 16px 0; border-top: 2px solid var(--creme); text-decoration: none; }
+  .rdv b { font: 700 1.95rem/1.1 var(--titre); color: var(--rose); }
+  @media (max-width: 900px) { .agenda { grid-template-columns: 1fr; gap: 32px; } }
+  .hero { position: relative; min-height: calc(100vh - 66px); display: grid; align-content: center; justify-items: center; text-align: center; padding: 64px var(--g) 120px; }
   h1 { color: var(--carmin); font-size: clamp(3rem, 8vw, 5rem); font-weight: 700; line-height: 1; margin-bottom: 40px; }
   .hero p { font: 700 clamp(1.1rem, 2vw, 1.5rem)/1.5 var(--titre); max-width: none; }
   .tampon { position: absolute; right: var(--g); bottom: 48px; }

@@ -1,0 +1,23 @@
+---
+// Inscription à la lettre d'information (formulaire Netlify « lettre »).
+---
+<form name="lettre" method="POST" action="/merci/?f=lettre" data-netlify="true" netlify-honeypot="adresse-postale" novalidate data-valider>
+  <input type="hidden" name="form-name" value="lettre" />
+  <p class="piege"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="ligne">
+    <div class="champ">
+      <label for="l-mail">Votre adresse e-mail</label>
+      <input id="l-mail" name="email" type="email" autocomplete="email" required data-msg-vide="Indiquez votre adresse e-mail." data-msg-invalide="Cette adresse e-mail n'est pas valide. Exemple : nom@domaine.fr" />
+      <div class="err" id="e-l-mail" aria-live="polite"></div>
+    </div>
+    <button class="btn" type="submit">Être prévenu</button>
+  </div>
+  <p class="small">Un e-mail par événement, pas plus. Désinscription sur simple demande.</p>
+</form>
+
+<style>
+  .ligne { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .ligne .champ { flex: 1 1 240px; }
+  .ligne .btn { margin-top: 26px; }
+  .small { margin-top: 12px; }
+</style>
