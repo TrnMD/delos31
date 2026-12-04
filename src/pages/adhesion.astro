@@ -7,12 +7,8 @@ import { site } from '../site';
   <section class="sec">
     <div class="in adh">
       <div class="prose">
-        <p>Artistes, exécutants, habitants, curieux : l'adhésion soutient les événements de Delos 31 et permet d'y prendre part.</p>
-        {site.adhesionUrl ? (
-          <p><a class="btn" href={site.adhesionUrl} rel="noopener">Adhérer en ligne</a></p>
-        ) : (
-          <p>L'adhésion en ligne ouvre bientôt. En attendant, remplissez le formulaire : l'association vous répondra par e-mail.</p>
-        )}
+        <p>Pour nous rejoindre, vous pouvez remplir ce formulaire. L'association vous répondra par mail.</p>
+        {site.adhesionUrl && <p><a class="btn" href={site.adhesionUrl} rel="noopener">Adhérer en ligne</a></p>}
       </div>
       <form name="adhesion" method="POST" action="/envoyer.php" novalidate data-valider>
         <input type="hidden" name="formulaire" value="adhesion" />
