@@ -10,6 +10,9 @@ export const site = {
   // Lien vers la page d'adhésion HelloAsso (https://www.helloasso.com/associations/...)
   adhesionUrl: '',
 
+  // Lien vers la page de soutien / don HelloAsso (bandeau « Soutien » de la page Adhésion)
+  soutienUrl: '',
+
   // Réseaux sociaux : ajoutez { nom: 'Instagram', url: 'https://instagram.com/...' }
   reseaux: [
     { nom: 'Instagram', url: 'https://www.instagram.com/del0s31/' },

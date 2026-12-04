@@ -25,6 +25,15 @@ import { site } from '../site';
       </form>
     </div>
   </section>
+  {site.soutienUrl ? (
+    <a class="entete-page carmin soutien" href={site.soutienUrl} target="_blank" rel="noopener noreferrer">
+      <div class="in"><h2>Soutien<span class="visuellement-cache"> (page HelloAsso, nouvel onglet)</span></h2></div>
+    </a>
+  ) : (
+    <div class="entete-page carmin soutien">
+      <div class="in"><h2>Soutien</h2><p class="bientot">La page de soutien en ligne ouvre bientôt.</p></div>
+    </div>
+  )}
 </Base>
 
 <style>
@@ -32,5 +41,9 @@ import { site } from '../site';
   .adh { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
   .prose { margin: 0; }
   form { display: grid; gap: 24px; }
+  .soutien { display: block; border-bottom: 0; text-decoration: none; }
+  .soutien h2 { font-size: clamp(2.44rem, 5vw, 3.81rem); line-height: 1.05; text-transform: uppercase; margin: 0; }
+  a.soutien:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  .bientot { margin: 12px 0 0; }
   @media (max-width: 900px) { .adh { grid-template-columns: 1fr; gap: 32px; } }
 </style>
