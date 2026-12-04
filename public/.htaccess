@@ -8,14 +8,14 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Tous les noms (www.delos31.fr, delos31.com, www.delos31.com) renvoient vers https://delos31.fr
-  RewriteCond %{HTTP_HOST} !^delos31\.fr$ [NC]
-  RewriteRule ^(.*)$ https://delos31.fr/$1 [R=301,L]
+  # Tous les noms (www.delos31.com, delos31.fr, www.delos31.fr) renvoient vers https://delos31.com
+  RewriteCond %{HTTP_HOST} !^delos31\.com$ [NC]
+  RewriteRule ^(.*)$ https://delos31.com/$1 [R=301,L]
 
   # http -> https
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-  RewriteRule ^(.*)$ https://delos31.fr/$1 [R=301,L]
+  RewriteRule ^(.*)$ https://delos31.com/$1 [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

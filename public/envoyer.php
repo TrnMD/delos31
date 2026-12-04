@@ -4,7 +4,7 @@
 
 // ----- Réglages à modifier si besoin ---------------------------------------
 const DESTINATAIRE = 'bonjour@delos31.com';   // reçoit les messages
-const EXPEDITEUR   = 'formulaire@delos31.fr'; // domaine de l'hébergement OVHcloud ; n'a pas besoin d'exister comme boîte
+const EXPEDITEUR   = 'formulaire@delos31.com'; // domaine de l'hébergement OVHcloud ; n'a pas besoin d'exister comme boîte
 // Si les mails n'arrivent pas, essayez : 'bonjour@delos31.com' (si ce domaine est ajouté à l'hébergement).
 // ---------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ $corps  = "Formulaire : $formulaire\n";
 if ($nom !== '')     { $corps .= "Nom : $nom\n"; }
 $corps .= "E-mail : $email\n";
 if ($message !== '') { $corps .= "\nMessage :\n$message\n"; }
-$corps .= "\n--\nEnvoyé depuis le site delos31.fr le " . date('d/m/Y à H:i') . "\n";
+$corps .= "\n--\nEnvoyé depuis le site delos31.com le " . date('d/m/Y à H:i') . "\n";
 
 $entetes = [
     'From: Site Delos 31 <' . EXPEDITEUR . '>',

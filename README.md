@@ -83,14 +83,14 @@ npm install
 npm run build
 ```
 
-2. Dans l'espace client OVHcloud, ouvrez l'hébergement web, rubrique « Multisite », et vérifiez que `delos31.fr`
+2. Dans l'espace client OVHcloud, ouvrez l'hébergement web, rubrique « Multisite », et vérifiez que `delos31.com`
    pointe vers le dossier racine (en général `www`).
 3. Envoyez **le contenu** du dossier `dist/` (pas le dossier lui-même) dans ce dossier racine, par FTP/SFTP
    (rubrique « FTP - SSH » de l'espace client, ou un logiciel comme Cyberduck).
    Pensez aux fichiers cachés : `.htaccess` et `_astro/.htaccess` sont indispensables (redirections, HTTPS, cache).
-4. Activez le certificat SSL de `delos31.fr` (rubrique « Multisite » → « Certificat SSL ») et attendez quelques minutes.
-5. Pour `delos31.com` : soit l'ajouter comme domaine de l'hébergement vers le même dossier (le `.htaccess` le renvoie vers
-   `delos31.fr`), soit créer une redirection dans la zone DNS. Ne modifiez pas les enregistrements MX : ils servent à l'adresse e-mail.
+4. Activez le certificat SSL de `delos31.com` (et de `delos31.fr`) (rubrique « Multisite » → « Certificat SSL ») et attendez quelques minutes.
+5. Pour `delos31.fr` : l'ajouter aussi comme domaine de l'hébergement vers le même dossier (le `.htaccess` le renvoie vers
+   `delos31.com`). Ne modifiez pas les enregistrements MX : ils servent à l'adresse e-mail.
 6. Testez : un message depuis `/contact/`, une demande depuis `/adhesion/`, une inscription depuis l'accueil.
    Les trois arrivent dans la boîte `bonjour@delos31.com`.
 
@@ -98,10 +98,9 @@ npm run build
 
 ### Réglages de l'envoi (envoyer.php)
 En tête du fichier `public/envoyer.php` : `DESTINATAIRE` (qui reçoit les messages) et `EXPEDITEUR`
-(adresse d'envoi). Une seule boîte est nécessaire : `bonjour@delos31.com`. L'adresse d'envoi `formulaire@delos31.fr`
+(adresse d'envoi). Une seule boîte est nécessaire : `bonjour@delos31.com`. L'adresse d'envoi `formulaire@delos31.com`
 n'a pas besoin d'exister comme boîte, mais son domaine doit être celui de l'hébergement OVHcloud.
-Si les mails n'arrivent pas, regardez d'abord les courriers indésirables, puis essayez `EXPEDITEUR = 'bonjour@delos31.com'`
-(possible si `delos31.com` est aussi ajouté à l'hébergement). Les réponses partent toujours vers la personne : son adresse est dans « Répondre à ».
+Si les mails n'arrivent pas, regardez d'abord les courriers indésirables, puis essayez `EXPEDITEUR = 'bonjour@delos31.com'`. Les réponses partent toujours vers la personne : son adresse est dans « Répondre à ».
 En local (`npm run dev`), les formulaires ne s'envoient pas : le PHP n'y tourne pas.
 
 ## Avant l'ouverture
