@@ -21,8 +21,8 @@ export const site = {
 
   // Mentions légales
   legal: {
-    siege: '', // adresse du siège social
-    rna: '', // numéro RNA (W751......)
+    siege: '17 rue Saint-Romain, 75006 Paris', // adresse du siège social
+    rna: 'W751286194', // numéro RNA
     directeurPublication: 'Alexis Faillant, président',
     hebergeur: 'Netlify, Inc.',
     hebergeurAdresse: '512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis', // adresse postale de l'hébergeur
