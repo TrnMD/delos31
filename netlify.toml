@@ -5,6 +5,19 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Le domaine delos31.com (adresse e-mail) renvoie vers le site principal delos31.fr
+[[redirects]]
+  from = "https://delos31.com/*"
+  to = "https://delos31.fr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.delos31.com/*"
+  to = "https://delos31.fr/:splat"
+  status = 301
+  force = true
+
 # Redirige www.delos31.fr vers delos31.fr
 [[redirects]]
   from = "https://www.delos31.fr/*"

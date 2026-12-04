@@ -72,7 +72,8 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit la version fi
 
 1. Créez un compte sur [netlify.com](https://www.netlify.com) avec votre compte GitHub.
 2. « Add new site » → « Import an existing project » → choisissez ce dépôt. Les réglages sont lus dans `netlify.toml`.
-3. Dans « Domain management », ajoutez `delos31.fr` et suivez les instructions DNS chez votre registraire.
+3. Dans « Domain management », ajoutez `delos31.fr` (principal) et `delos31.com` (qui y est redirigé), puis suivez les instructions DNS
+   dans l'espace OVHcloud, où les deux noms de domaine ont été achetés. Ne touchez pas aux enregistrements MX de `delos31.com` : ils servent à l'adresse e-mail `bonjour@delos31.com`.
    Le HTTPS est activé automatiquement.
 4. Dans « Forms », activez la détection des formulaires, puis les notifications par e-mail vers
    l'adresse du comité. Les formulaires `contact`, `adhesion` et `lettre` (inscription à l'agenda) y apparaissent après la première mise en ligne.
