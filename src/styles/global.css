@@ -1,20 +1,17 @@
-/* Delos 31 — styles communs. Les valeurs viennent de DESIGN.md. */
-@import '@fontsource-variable/anybody/standard.css';
-@import '@fontsource-variable/newsreader/standard.css';
-@import '@fontsource-variable/newsreader/standard-italic.css';
+/* Delos 31 — styles communs. Charte : Helvetica, vert, rouge, crème, bleu marine. */
 
 :root {
   color-scheme: light;
-  --vert: #589561;
-  --noir: #010201;
-  --carmin: #af2b2e;
-  --creme: #f2f0e6;
+  --vert: #4a9e63;
+  --noir: #142a36;
+  --carmin: #af231b;
+  --creme: #f7f6f2;
   --ardoise: #292f3a;
-  --rose: #ec7c82;
+  --rose: #f09a96;
   --gris-ligne: #3a3d38;
   --g: max(5vw, 16px);
-  --titre: 'Anybody Variable', 'Arial Narrow', Arial, sans-serif;
-  --texte: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --titre: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --texte: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
