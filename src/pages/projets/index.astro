@@ -44,7 +44,9 @@ const filtres = [
   .grille li:nth-child(2n) { border-right: 0; }
   .grille li[hidden] { display: none; }
   .grille a { display: block; padding: 20px; text-decoration: none; }
-  .grille img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1); }
+  .grille img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1); transition: filter 0.3s ease; }
+  .grille a:hover img, .grille a:focus-visible img, .grille a:active img { filter: grayscale(0); }
+  @media (prefers-reduced-motion: reduce) { .grille img { transition: none; } }
   .legende { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; }
   .legende h2 { font: 700 1.25rem/1.2 var(--titre); margin: 0 0 4px; }
   .legende p { margin: 0; }
