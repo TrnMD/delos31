@@ -6,9 +6,10 @@ import { site } from '../site';
     <div>
       <p class="gros">DELOS 31</p>
       <p>Association d'art contemporain</p>
+      <p class="ville">{site.ville}, France</p>
     </div>
     <div>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.ville}, France</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       {site.reseaux.length > 0 && (
         <p class="reseaux">{site.reseaux.map((r) => <a href={r.url} target="_blank" rel="me noopener noreferrer" aria-label={`${r.nom} de Delos 31 (nouvel onglet)`}>{r.nom}</a>)}</p>
       )}
@@ -22,6 +23,7 @@ import { site } from '../site';
   .fp { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; }
   .fp p { margin: 0; }
   .gros { font: 700 2.44rem/1 var(--titre); margin-bottom: 8px !important; }
+  .ville { margin-top: 20px !important; }
   .reseaux { display: flex; gap: 20px; margin-top: 12px !important; font-weight: 700; }
   .legal { margin: 32px auto 0; opacity: 0.8; }
   @media (max-width: 760px) { .fp { grid-template-columns: 1fr; gap: 20px; } }
