@@ -7,9 +7,9 @@ import { site } from '../site';
   <section class="sec creme">
     <div class="in prose">
       <h2>Ce que nous collectons</h2>
-      <p>Uniquement ce que vous saisissez dans les formulaires : votre nom, votre adresse e-mail et votre message (formulaires de contact et d'adhésion), ou votre adresse e-mail seule (inscription à l'agenda). Pour protéger les formulaires contre les envois automatiques, le site relève aussi le temps passé sur la page avant l'envoi et utilise votre adresse IP, de façon temporaire (voir « Combien de temps »).</p>
+      <p>Uniquement ce que vous saisissez dans les formulaires : votre nom, votre adresse e-mail et votre message (formulaire de contact), ou votre adresse e-mail seule (inscription à l'agenda). Pour protéger les formulaires contre les envois automatiques, le site relève aussi le temps passé sur la page avant l'envoi et utilise votre adresse IP, de façon temporaire (voir « Combien de temps »).</p>
       <h2>Pourquoi</h2>
-      <p>Pour vous répondre et traiter votre demande de contact ou d'adhésion, vous prévenir des prochains événements si vous l'avez demandé, et vous envoyer un e-mail de confirmation de votre envoi. Ces données ne sont ni vendues ni cédées.</p>
+      <p>Pour vous répondre et traiter votre demande de contact, vous prévenir des prochains événements si vous l'avez demandé, et vous envoyer un e-mail de confirmation de votre envoi. Ces données ne sont ni vendues ni cédées.</p>
       <h2>Combien de temps</h2>
       <p>Les messages sont conservés un an au plus. Les données d'un adhérent sont conservées le temps de son adhésion. Votre adresse reste sur la liste de l'agenda jusqu'à ce que vous demandiez à en être retiré. Pour limiter les abus, votre adresse IP n'est retenue que 10 minutes, sous une forme non lisible, uniquement pour compter le nombre d'envois.</p>
       <h2>Où</h2>
@@ -25,6 +25,7 @@ import { site } from '../site';
 <style>
   .tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   [data-ferme] { cursor: pointer; }
+  @media (max-width: 760px) { .tete { flex-direction: column; align-items: flex-start; gap: 20px; } }
 </style>
 <script>
   // Un clic sur la partie verte du bandeau (ou sur « Fermer ») referme la page.

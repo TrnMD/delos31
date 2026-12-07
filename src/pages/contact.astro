@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
 ---
-<Base titre="Contact" description="Écrire à Delos 31, proposer un projet, accueillir un événement ou adhérer à l'association.">
+<Base titre="Contact" description="Écrire à Delos 31, proposer un projet, accueillir un événement ou participer à une réunion de l'association.">
   <header class="entete-page"><div class="in"><h1>Contact</h1></div></header>
   <section class="sec">
     <div class="in bloc">
@@ -18,23 +18,6 @@ import { site } from '../site';
         <div class="champ"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="6" required data-msg-vide="Écrivez votre message."></textarea><div class="err" id="e-c-msg" aria-live="polite"></div></div>
         <p class="small">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite/">En savoir plus</a></p>
         <div><button class="btn" type="submit">Envoyer →</button></div>
-      </form>
-    </div>
-  </section>
-  <section class="sec adhesion">
-    <div class="in bloc">
-      <div class="prose">
-        <p>Pour nous rejoindre, vous pouvez remplir ce formulaire. L'association vous répondra par mail.</p>
-        {site.adhesionUrl && <p><a class="btn" href={site.adhesionUrl} rel="noopener">Adhérer en ligne</a></p>}
-      </div>
-      <form name="adhesion" method="POST" action="/envoyer.php" novalidate data-valider>
-        <input type="hidden" name="formulaire" value="adhesion" />
-        <p class="piege"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
-        <div class="champ"><label for="a-nom">Nom</label><input id="a-nom" name="nom" autocomplete="name" required data-msg-vide="Indiquez votre nom." /><div class="err" id="e-a-nom" aria-live="polite"></div></div>
-        <div class="champ"><label for="a-mail">E-mail</label><input id="a-mail" name="email" type="email" autocomplete="email" required data-msg-vide="Indiquez votre adresse e-mail." data-msg-invalide="Cette adresse e-mail n'est pas valide. Exemple : nom@domaine.fr" /><div class="err" id="e-a-mail" aria-live="polite"></div></div>
-        <div class="champ"><label for="a-msg">Un mot sur vous (facultatif)</label><textarea id="a-msg" name="message" rows="4"></textarea></div>
-        <p class="small">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite/">En savoir plus</a></p>
-        <div><button class="btn" type="submit">Demander mon adhésion →</button></div>
       </form>
     </div>
   </section>
@@ -75,8 +58,6 @@ import { site } from '../site';
   .entete-page h1 { text-align: right; }
   .entete-page { border-bottom-width: 1px; padding-bottom: 32px; }
   .bloc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
-  .adhesion { border-top: 1px solid var(--noir); }
-  .prose { margin: 0; }
   .info a { font-weight: 700; }
   form { display: grid; gap: 24px; }
   .entete-page.soutien { border-bottom: 0; padding-bottom: 40px; display: block; text-decoration: none; }

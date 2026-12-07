@@ -28,6 +28,7 @@ const aCompleter = 'à compléter';
 <style>
   .tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   [data-ferme] { cursor: pointer; }
+  @media (max-width: 760px) { .tete { flex-direction: column; align-items: flex-start; gap: 20px; } }
 </style>
 <script>
   // Un clic sur la partie verte du bandeau (ou sur « Fermer ») referme la page.
