@@ -8,6 +8,7 @@ import { site } from '../site';
     <div class="in bloc">
       <div>
         <p class="info">Pour plus d'informations, ou si vous souhaitez participer à une réunion de l'association, écrivez-nous en remplissant ce formulaire ou directement à l'adresse <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p><button type="button" class="btn contour copier" data-copier={site.email}>Copier l'adresse</button><span class="visuellement-cache" role="status" id="copie-etat"></span></p>
       </div>
       <form name="contact" method="POST" action="/envoyer.php" novalidate data-valider>
         <input type="hidden" name="formulaire" value="contact" />
@@ -47,6 +48,28 @@ import { site } from '../site';
     </div>
   )}
 </Base>
+
+<script>
+  // Copie l'adresse e-mail dans le presse-papiers (utile quand aucune messagerie n'est installée sur l'appareil).
+  const bouton = document.querySelector<HTMLButtonElement>('[data-copier]');
+  const etat = document.getElementById('copie-etat');
+  bouton?.addEventListener('click', async () => {
+    const adresse = bouton.dataset.copier ?? '';
+    let ok = false;
+    try { await navigator.clipboard.writeText(adresse); ok = true; }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = adresse; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      t.remove();
+    }
+    const initial = bouton.dataset.libelle ?? (bouton.dataset.libelle = bouton.textContent ?? '');
+    bouton.textContent = ok ? 'Adresse copiée ✓' : 'Copie impossible : sélectionnez l\'adresse ci-dessus';
+    if (etat) etat.textContent = ok ? 'Adresse copiée dans le presse-papiers.' : 'Copie impossible.';
+    setTimeout(() => { bouton.textContent = initial; if (etat) etat.textContent = ''; }, 2500);
+  });
+</script>
 
 <style>
   .entete-page h1 { text-align: right; }

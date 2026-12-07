@@ -45,7 +45,7 @@ const filtres = [
   .grille li[hidden] { display: none; }
   .grille a { display: block; padding: 20px; text-decoration: none; }
   .grille img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1); transition: filter 0.3s ease; }
-  .grille a:hover img, .grille a:focus-visible img, .grille a:active img { filter: grayscale(0); }
+  .grille a:hover img, .grille a:focus-visible img, .grille a:active img, .grille img.couleur { filter: grayscale(0); }
   @media (prefers-reduced-motion: reduce) { .grille img { transition: none; } }
   .legende { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; }
   .legende h2 { font: 700 1.25rem/1.2 var(--titre); margin: 0 0 4px; }
@@ -56,6 +56,22 @@ const filtres = [
 </style>
 
 <script>
+  // Sur téléphone ou tablette (pas de survol) : le toucher met la photo en couleur, puis le projet s'ouvre.
+  // Au retour sur la liste, la photo redevient en noir et blanc.
+  if (matchMedia('(hover: none)').matches) {
+    for (const lien of document.querySelectorAll<HTMLAnchorElement>('.grille a')) {
+      lien.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        const img = lien.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        img.classList.add('couleur');
+        setTimeout(() => { location.href = lien.href; }, 400);
+      });
+    }
+    addEventListener('pageshow', () => document.querySelectorAll('.grille img.couleur').forEach((i) => i.classList.remove('couleur')));
+  }
+
   const boutons = document.querySelectorAll<HTMLButtonElement>('.filtre');
   const items = document.querySelectorAll<HTMLElement>('.grille li');
   const vide = document.getElementById('vide');

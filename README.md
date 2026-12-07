@@ -9,7 +9,7 @@ La direction graphique est décrite dans [`DESIGN.md`](DESIGN.md).
 | Adresse | Contenu |
 |---|---|
 | `/` | Accueil : titre, tampon, agenda et inscription aux événements |
-| `/projets/` | Tous les projets, avec filtres (Tout, Passées, À venir, types) |
+| `/projets/` | Tous les projets, avec filtres (Tout et un par type) ; photos en noir et blanc, en couleur au survol ou au toucher |
 | `/projets/<nom>/` | Fiche d'un projet |
 | `/association/` | « Manifestes » : présentation, PDF des manifestes, comité |
 | `/contact/` | Formulaire de contact, formulaire d'adhésion et bandeau « Nous soutenir » (HelloAsso). `/adhesion/` renvoie ici |
@@ -23,7 +23,20 @@ lien du bandeau « Nous soutenir » (`soutienUrl`, page HelloAsso), réseaux soc
 siège social, numéro RNA, comité. Une valeur vide masque l'élément sur le site ; tant que `soutienUrl`
 est vide, le bandeau « Nous soutenir » affiche « ouvre bientôt ».
 
-### Ajouter un projet
+### Ajouter un événement ou un projet (le plus simple)
+Dans le Terminal, depuis le dossier du site :
+
+```bash
+npm run nouveau
+```
+
+L'assistant pose les questions une par une : titre, type, date (jour/mois/année), lieu, artistes, puis la photo
+(glissez le fichier de la photo dans la fenêtre du Terminal) et sa description. Il crée tout seul les fichiers dans
+`src/content/projets/`. Une date **à venir** place l'événement dans l'agenda de l'accueil ; une date passée
+le range dans la page Projets. Ensuite : `npm run dev` pour vérifier, `npm run build`, puis envoyer le contenu de
+`dist/` chez OVHcloud (voir « Mise en ligne »).
+
+### Ajouter un projet à la main
 1. Déposez la photo principale dans `src/content/projets/`, par exemple `mon-projet.jpg`.
 2. Créez à côté un fichier `mon-projet.md` :
 
@@ -45,9 +58,10 @@ galerie:                  # facultatif
 Le texte de présentation, en paragraphes. **Gras**, *italique* et liens fonctionnent.
 ```
 
-3. Enregistrez sur GitHub : le site se met à jour tout seul en une minute.
+3. `npm run build`, puis envoyez le contenu de `dist/` chez OVHcloud.
 
-Les photos s'affichent en noir et blanc et sont optimisées automatiquement.
+Les photos sont optimisées automatiquement. Dans la liste des projets, elles sont en noir et blanc et passent en
+couleur au survol (ordinateur) ou au toucher (téléphone) ; sur la fiche d'un projet, elles sont en couleur.
 
 ### Les manifestes
 Le PDF est dans `public/manifestes-delos31.pdf` ; il se télécharge depuis la page Association.
@@ -95,6 +109,11 @@ npm run build
 
 À chaque modification du site : `npm run build`, puis renvoyer `dist/`.
 
+### Protection contre le spam et accusé de réception
+`public/envoyer.php` refuse les envois sans JavaScript ou faits en moins de 2 secondes, limite chaque adresse IP à
+5 envois toutes les 10 minutes, et ignore le champ piège « adresse-postale ». Chaque envoi réussi déclenche aussi un
+e-mail de confirmation à la personne (modifiable dans le tableau `$accuses`).
+
 ### Réglages de l'envoi (envoyer.php)
 En tête du fichier `public/envoyer.php` : `DESTINATAIRE` (qui reçoit les messages) et `EXPEDITEUR`
 (adresse d'envoi). Une seule boîte est nécessaire : `bonjour@delos31.com`. L'adresse d'envoi `formulaire@delos31.com`
@@ -109,7 +128,15 @@ En local (`npm run dev`), les formulaires ne s'envoient pas : le PHP n'y tourne 
 - [x] Siège social, numéro RNA et hébergeur renseignés dans `src/site.ts` (à relire)
 - [ ] Ajouter les liens HelloAsso (`adhesionUrl` et `soutienUrl`) dans `src/site.ts` (Instagram et X sont déjà renseignés)
 - [ ] Tester les trois formulaires après la mise en ligne (voir « Mise en ligne », étape 6)
-- [ ] Déclarer le site dans Google Search Console (le plan du site est `/sitemap-index.xml`)
+- [ ] Déclarer le site dans Google Search Console (voir ci-dessous)
+
+### Google Search Console (apparaître dans les recherches Google)
+1. Allez sur <https://search.google.com/search-console> avec un compte Google, puis « Ajouter une propriété ».
+2. Choisissez **Domaine** et tapez `delos31.com`. Google affiche une ligne de texte à copier (`google-site-verification=…`).
+3. Dans l'espace OVHcloud : « Noms de domaine » → `delos31.com` → « Zone DNS » → « Ajouter une entrée » → type **TXT**,
+   sous-domaine vide, valeur = la ligne copiée. Ne touchez pas aux lignes MX (elles servent au courrier).
+4. Revenez dans Search Console et cliquez sur « Valider » (la prise en compte peut demander jusqu'à quelques heures).
+5. Menu « Sitemaps » : ajoutez `sitemap-index.xml`.
 
 L'agenda de l'accueil est calculé à chaque `npm run build` : un projet daté dans le futur y apparaît ;
 il en disparaît à la mise à jour suivante du site, une fois sa date passée.

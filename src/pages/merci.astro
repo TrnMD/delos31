@@ -6,13 +6,21 @@ import Base from '../layouts/Base.astro';
     <div class="in">
       <h1 id="titre">Message envoyé.</h1>
       <p class="chapeau" id="texte">Merci. L'association vous répondra par e-mail.</p>
-      <div class="actions"><a class="btn" href="/">Retour à l'accueil</a><a class="btn contour" href="/projets/">Voir les projets</a></div>
+      <p class="confirm">Un e-mail de confirmation vous est envoyé. S'il n'arrive pas, regardez dans vos courriers indésirables.</p>
+      <div class="actions"><a class="btn" id="retour" href="/contact/">Retour à la page Contact</a><a class="btn contour" id="autre" href="/">Retour à l'accueil</a></div>
     </div>
   </section>
 </Base>
 <script>
   const f = new URLSearchParams(location.search).get('f');
   const t = document.getElementById('titre'), p = document.getElementById('texte');
+  const retour = document.getElementById('retour') as HTMLAnchorElement | null;
+  const autre = document.getElementById('autre') as HTMLAnchorElement | null;
+  // L'inscription à l'agenda se fait depuis l'accueil : on y retourne. Contact et adhésion : retour à la page Contact.
+  if (f === 'lettre' && retour && autre) {
+    retour.href = '/'; retour.textContent = "Retour à l'accueil";
+    autre.href = '/projets/'; autre.textContent = 'Voir les projets';
+  }
   if (f === 'lettre') {
     if (t) t.textContent = 'Inscription enregistrée.';
     if (p) p.textContent = 'Vous recevrez la date du prochain événement par e-mail.';
@@ -23,5 +31,6 @@ import Base from '../layouts/Base.astro';
 </script>
 <style>
   h1 { margin-bottom: 1rem; }
-  .chapeau { font-size: 1.25rem; line-height: 1.5; margin-bottom: 2rem; }
+  .chapeau { font-size: 1.25rem; line-height: 1.5; margin-bottom: 1rem; }
+  .confirm { margin: 0 0 2rem; }
 </style>

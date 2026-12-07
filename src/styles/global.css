@@ -93,3 +93,12 @@ sup { line-height: 0; }
 .prose { font-size: 1.125rem; line-height: 1.65; }
 .prose p { max-width: 64ch; }
 .prose hr { border: 0; border-top: 2px solid currentColor; margin: 56px 0; max-width: 64ch; }
+
+/* Transitions douces entre les pages (navigateurs récents ; ignoré par les autres). Le menu reste fixe. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: menu-principal; }
+::view-transition-old(root) { animation: 0.2s ease both fondu-sortie; }
+::view-transition-new(root) { animation: 0.3s ease both fondu-entree; }
+@keyframes fondu-sortie { to { opacity: 0; } }
+@keyframes fondu-entree { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
