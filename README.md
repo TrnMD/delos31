@@ -12,8 +12,7 @@ La direction graphique est décrite dans [`DESIGN.md`](DESIGN.md).
 | `/projets/` | Tous les projets, avec filtres (Tout, Passées, À venir, types) |
 | `/projets/<nom>/` | Fiche d'un projet |
 | `/association/` | « Manifestes » : présentation, PDF des manifestes, comité |
-| `/adhesion/` | Demande d'adhésion et bandeau « Nous soutenir » (HelloAsso) |
-| `/contact/` | Formulaire de contact |
+| `/contact/` | Formulaire de contact, formulaire d'adhésion et bandeau « Nous soutenir » (HelloAsso). `/adhesion/` renvoie ici |
 | `/mentions-legales/`, `/confidentialite/` | Pages légales |
 
 ## Modifier le contenu
@@ -91,7 +90,7 @@ npm run build
 4. Activez le certificat SSL de `delos31.com` (et de `delos31.fr`) (rubrique « Multisite » → « Certificat SSL ») et attendez quelques minutes.
 5. Pour `delos31.fr` : l'ajouter aussi comme domaine de l'hébergement vers le même dossier (le `.htaccess` le renvoie vers
    `delos31.com`). Ne modifiez pas les enregistrements MX : ils servent à l'adresse e-mail.
-6. Testez : un message depuis `/contact/`, une demande depuis `/adhesion/`, une inscription depuis l'accueil.
+6. Testez : un message depuis `/contact/`, une demande d'adhésion depuis `/contact/` (second formulaire), une inscription depuis l'accueil.
    Les trois arrivent dans la boîte `bonjour@delos31.com`.
 
 À chaque modification du site : `npm run build`, puis renvoyer `dist/`.

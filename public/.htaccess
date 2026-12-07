@@ -12,6 +12,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} !^delos31\.com$ [NC]
   RewriteRule ^(.*)$ https://delos31.com/$1 [R=301,L]
 
+  # L'ancienne page Adhésion est fusionnée dans Contact
+  RewriteRule ^adhesion/?$ https://delos31.com/contact/ [R=301,L]
+
   # http -> https
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]

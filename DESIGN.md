@@ -10,7 +10,7 @@ la structure du site Lovable d'origine : quatre pages simples, grandes, sans dé
 |---|---|---|
 | Vert | `#4a9e63` | Fond dominant (menu, pages, formulaires) |
 | Noir | `#010201` | Texte, boutons, traits, pied de page, agenda |
-| Carmin | `#af231b` | Grand titre de l'accueil, bandeaux Manifestes / Adhésion / Nous soutenir |
+| Carmin | `#af231b` | Grand titre de l'accueil, bandeaux Manifestes / Nous soutenir |
 | Crème | `#f7f6f2` | Texte sur carmin et sur noir, pages légales |
 | Rose | `#f09a96` | Accent sur fond noir uniquement (agenda) |
 
@@ -48,9 +48,9 @@ Aucune police n'est téléchargée : Helvetica est présente sur Mac et iPhone, 
 
 ## Composants
 
-- **Menu :** barre verte collée en haut, sans trait ; lévrier carmin et « DELOS 31 » à gauche ; Association, Projets, Adhésion, Contact à droite ; page en cours soulignée.
+- **Menu :** barre verte collée en haut, sans trait ; lévrier carmin et « DELOS 31 » à gauche ; Association, Projets, Contact à droite ; page en cours soulignée.
 - **Bandeau de titre :** même hauteur sur toutes les pages (64 px au-dessus du titre, 40 px en dessous).
-  Carmin avec texte crème (Manifestes, Adhésion, Nous soutenir) ou vert avec texte noir (Projets, Contact, pages légales).
+  Carmin avec texte crème (Manifestes, Nous soutenir) ou vert avec texte noir (Projets, Contact, pages légales).
   Projets et Contact : titre aligné à droite.
 - **Bouton principal :** fond noir, texte crème, hauteur 48 px. Focus : contour de 3 px décalé de 3 px.
 - **Filtres des projets :** boutons contour noir de 1 px ; le filtre actif est plein noir.
