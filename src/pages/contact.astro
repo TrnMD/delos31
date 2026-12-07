@@ -7,7 +7,7 @@ import { site } from '../site';
   <section class="sec">
     <div class="in bloc">
       <div>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>Pour plus d'informations, ou si vous souhaitez participer à une réunion de l'association, écrivez-nous en remplissant ce formulaire ou directement à l'adresse <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
         <p>{site.ville}, France</p>
       </div>
       <form name="contact" method="POST" action="/envoyer.php" novalidate data-valider>
