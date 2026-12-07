@@ -40,8 +40,6 @@ const filtres = [
   .filtre { font: 400 1rem/1 var(--titre); min-height: 36px; padding: 0 16px; background: transparent; color: var(--noir); border: 1px solid var(--noir); cursor: pointer; }
   .filtre[aria-pressed='true'] { background: var(--noir); color: var(--creme); }
   .grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
-  .grille li { border-right: 1px solid var(--noir); }
-  .grille li:nth-child(2n) { border-right: 0; }
   .grille li[hidden] { display: none; }
   .grille a { display: block; padding: 20px; text-decoration: none; }
   .grille img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1); transition: filter 0.3s ease; }
@@ -52,7 +50,7 @@ const filtres = [
   .legende p { margin: 0; }
   .grille a:hover h2 { text-decoration: underline; }
   .vide { padding: 40px var(--g); }
-  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } .grille li { border-right: 0; border-bottom: 1px solid var(--noir); } }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } .grille li { border-bottom: 1px solid var(--noir); } }
 </style>
 
 <script>
