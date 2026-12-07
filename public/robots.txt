@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://delos31.fr/sitemap-index.xml
+Sitemap: https://delos31.com/sitemap-index.xml

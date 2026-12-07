@@ -1,8 +1,8 @@
 ---
-// Inscription à la lettre d'information (formulaire Netlify « lettre »).
+// Inscription à l'agenda (formulaire « lettre », reçu par public/envoyer.php).
 ---
-<form name="lettre" method="POST" action="/merci/?f=lettre" data-netlify="true" netlify-honeypot="adresse-postale" novalidate data-valider>
-  <input type="hidden" name="form-name" value="lettre" />
+<form name="lettre" method="POST" action="/envoyer.php" novalidate data-valider>
+  <input type="hidden" name="formulaire" value="lettre" />
   <p class="piege"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
   <div class="ligne">
     <div class="champ">

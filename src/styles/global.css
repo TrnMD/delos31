@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --vert: #4a9e63;
-  --noir: #142a36;
+  --noir: #010201;
   --carmin: #af231b;
   --creme: #f7f6f2;
   --ardoise: #292f3a;
@@ -26,6 +26,7 @@ h3 { font-size: 1.56rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5r
 p { margin: 0 0 1rem; max-width: 66ch; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover { text-decoration-thickness: 3px; }
+a[href^="mailto:"], .reseaux a { text-decoration: none; }
 :focus-visible { outline: 3px solid var(--noir); outline-offset: 3px; }
 .sombre :focus-visible, .carmin :focus-visible, .pied-site :focus-visible { outline-color: var(--creme); }
 sup { line-height: 0; }
@@ -41,6 +42,7 @@ sup { line-height: 0; }
 .carmin { background: var(--carmin); color: var(--creme); }
 .sombre { background: var(--noir); color: var(--creme); }
 .creme { background: var(--creme); }
+.entete-page h1, .bandeau h1 { text-transform: uppercase; font-size: clamp(2.44rem, 5vw, 3.81rem); line-height: 1.05; letter-spacing: 0; }
 .entete-page { padding: 64px var(--g) 48px; border-bottom: 2px solid var(--noir); }
 .entete-page p { font-size: 1.25rem; line-height: 1.5; margin: 1rem 0 0; }
 @media (max-width: 600px) { .sec { padding: 56px var(--g); } .entete-page { padding: 40px var(--g) 32px; } }
@@ -91,3 +93,12 @@ sup { line-height: 0; }
 .prose { font-size: 1.125rem; line-height: 1.65; }
 .prose p { max-width: 64ch; }
 .prose hr { border: 0; border-top: 2px solid currentColor; margin: 56px 0; max-width: 64ch; }
+
+/* Transitions douces entre les pages (navigateurs récents ; ignoré par les autres). Le menu reste fixe. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: menu-principal; }
+::view-transition-old(root) { animation: 0.2s ease both fondu-sortie; }
+::view-transition-new(root) { animation: 0.3s ease both fondu-entree; }
+@keyframes fondu-sortie { to { opacity: 0; } }
+@keyframes fondu-entree { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
