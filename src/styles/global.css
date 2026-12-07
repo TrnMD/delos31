@@ -26,6 +26,7 @@ h3 { font-size: 1.56rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5r
 p { margin: 0 0 1rem; max-width: 66ch; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover { text-decoration-thickness: 3px; }
+a[href^="mailto:"], .reseaux a { text-decoration: none; }
 :focus-visible { outline: 3px solid var(--noir); outline-offset: 3px; }
 .sombre :focus-visible, .carmin :focus-visible, .pied-site :focus-visible { outline-color: var(--creme); }
 sup { line-height: 0; }
