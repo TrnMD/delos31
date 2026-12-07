@@ -16,7 +16,6 @@ const aTexte = (projet.body ?? '').trim().length > 0;
   <article>
     <header class="entete-page">
       <div class="in">
-        <p class="retour"><a href="/projets/"><span aria-hidden="true">←</span> Tous les projets</a></p>
         <h1>{d.titre}</h1>
       </div>
     </header>
@@ -42,7 +41,6 @@ const aTexte = (projet.body ?? '').trim().length > 0;
 </Base>
 
 <style>
-  .retour { font: 500 1rem/1 var(--titre); margin: 0 0 16px; }
   h1 { font-stretch: 115%; }
   .grande { margin: 0; border-bottom: 2px solid var(--noir); }
   .grande img { width: 100%; max-height: 80vh; object-fit: cover; }
