@@ -8,25 +8,26 @@ import { site } from '../site';
       <p>Association d'art contemporain</p>
       <p class="ville">{site.ville}, France</p>
     </div>
-    <div>
+    <div class="droite">
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       {site.reseaux.length > 0 && (
         <p class="reseaux">{site.reseaux.map((r) => <a href={r.url} target="_blank" rel="me noopener noreferrer" aria-label={`${r.nom} de Delos 31 (nouvel onglet)`}>{r.nom}</a>)}</p>
       )}
     </div>
+    <p class="legal small"><a href="/mentions-legales/" data-bascule>Mentions légales</a> · <a href="/confidentialite/" data-bascule>Confidentialité</a></p>
   </div>
-  <p class="in legal small"><a href="/mentions-legales/" data-bascule>Mentions légales</a> · <a href="/confidentialite/" data-bascule>Confidentialité</a></p>
 </footer>
 
 <style>
   .pied-site { background: var(--noir); color: var(--creme); padding: 40px var(--g) 24px; border-top: 1px solid rgba(247, 246, 242, 0.35); }
   .fp { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; }
+  .droite { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
   .fp p { margin: 0; }
   .gros { font: 700 2.44rem/1 var(--titre); margin-bottom: 8px !important; }
   .ville { margin-top: 20px !important; }
   .reseaux { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 12px !important; font-weight: 700; }
-  .legal { margin: 32px auto 0; opacity: 0.8; }
-  @media (max-width: 760px) { .fp { grid-template-columns: 1fr; gap: 20px; } }
+  .legal { grid-column: 1; grid-row: 2; margin-top: 8px !important; opacity: 0.8; }
+  @media (max-width: 760px) { .fp { grid-template-columns: 1fr; gap: 20px; } .droite { grid-column: 1; grid-row: auto; align-self: start; } .legal { grid-row: auto; margin-top: 12px !important; } }
 </style>
 
 <script>
