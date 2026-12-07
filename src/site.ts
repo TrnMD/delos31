@@ -17,6 +17,7 @@ export const site = {
   reseaux: [
     { nom: 'Instagram', url: 'https://www.instagram.com/del0s31/' },
     { nom: 'X', url: 'https://x.com/del0s31' },
+    { nom: 'Facebook', url: 'https://www.facebook.com/people/Delos31/61596281978505/' },
   ] as { nom: string; url: string }[],
 
   // Mentions légales
