@@ -24,5 +24,11 @@ const actif = (href: string) => chemin.startsWith(href);
   .liens { display: flex; gap: 24px; margin-left: auto; font: 400 1rem/1 var(--titre); }
   .liens a { text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent; }
   .liens a:hover, .liens a[aria-current='page'] { border-color: var(--noir); }
-  @media (max-width: 480px) { .liens { gap: 14px; font-size: 0.9375rem; } .marque { font-size: 1rem; } .marque img { width: 48px; } }
+  /* Téléphone : le logo passe sur une première ligne, les 4 liens se répartissent sur la seconde */
+  @media (max-width: 640px) {
+    .nav { flex-wrap: wrap; gap: 0; padding: 8px var(--g) 0; }
+    .marque { width: 100%; padding: 6px 0; }
+    .liens { width: 100%; margin-left: 0; justify-content: space-between; font-size: 0.9375rem; }
+    .liens a { padding: 12px 0 10px; }
+  }
 </style>
