@@ -7,7 +7,7 @@ import { site } from '../site';
   <section class="sec">
     <div class="in bloc">
       <div>
-        <p class="info">Pour plus d'informations, ou si vous souhaitez participer à une réunion de l'association, écrivez-nous en remplissant ce formulaire ou directement à l'adresse <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p class="info">Pour plus d'informations ou si vous souhaitez participer, écrivez-nous à l'adresse <a href={`mailto:${site.email}`}>{site.email}</a> en remplissant ce formulaire.</p>
         <p><button type="button" class="btn contour copier" data-copier={site.email}>Copier l'adresse</button><span class="visuellement-cache" role="status" id="copie-etat"></span></p>
       </div>
       <form name="contact" method="POST" action="/envoyer.php" novalidate data-valider>
