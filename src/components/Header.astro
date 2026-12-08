@@ -7,14 +7,32 @@ const liens = [
 const chemin = Astro.url.pathname;
 const actif = (href: string) => chemin.startsWith(href);
 ---
-<header class="nav">
+<header class="nav" id="entete">
   <a class="marque" href="/" aria-label="Delos 31, accueil" aria-current={chemin === '/' ? 'page' : undefined}>
     <img src="/img/levrier-carmin.png" alt="" width="64" height="18" />DELOS 31
   </a>
-  <nav class="liens" aria-label="Navigation principale">
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu-liens" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  <nav class="liens" id="menu-liens" aria-label="Navigation principale">
     {liens.map((l) => <a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.texte}</a>)}
   </nav>
 </header>
+
+<script>
+  const entete = document.getElementById('entete');
+  const bouton = entete?.querySelector<HTMLButtonElement>('.burger');
+  if (entete && bouton) {
+    entete.classList.add('js');
+    const regler = (ouvert: boolean) => {
+      entete.classList.toggle('ouvert', ouvert);
+      bouton.setAttribute('aria-expanded', String(ouvert));
+      bouton.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+    };
+    bouton.addEventListener('click', () => regler(!entete.classList.contains('ouvert')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') regler(false); });
+    document.addEventListener('click', (e) => { if (!entete.contains(e.target as Node)) regler(false); });
+    entete.querySelectorAll('.liens a').forEach((a) => a.addEventListener('click', () => regler(false)));
+  }
+</script>
 
 <style>
   .nav { position: sticky; top: 0; z-index: 20; background: var(--vert); display: flex; align-items: center; gap: 16px; padding: 12px var(--g); }
@@ -23,11 +41,21 @@ const actif = (href: string) => chemin.startsWith(href);
   .liens { display: flex; gap: 24px; margin-left: auto; font: 400 1rem/1 var(--titre); }
   .liens a { text-decoration: none; padding: 12px 0; border-bottom: 2px solid transparent; }
   .liens a:hover, .liens a[aria-current='page'] { border-color: var(--noir); }
-  /* Téléphone : le logo passe sur une première ligne, les 4 liens se répartissent sur la seconde */
+  .burger { display: none; }
+  /* Téléphone : le logo à gauche, trois traits à droite ; le menu se déroule sous la barre */
   @media (max-width: 640px) {
-    .nav { flex-wrap: wrap; gap: 0; padding: 8px var(--g) 0; }
-    .marque { width: 100%; padding: 6px 0; }
-    .liens { width: 100%; margin-left: 0; justify-content: space-between; font-size: 0.9375rem; }
-    .liens a { padding: 12px 0 10px; }
+    .nav { flex-wrap: wrap; gap: 0; padding: 4px var(--g); }
+    .marque { padding: 6px 0; }
+    .liens { width: 100%; margin-left: 0; flex-direction: column; gap: 0; font: 700 1.625rem/1.2 var(--titre); }
+    .liens a { padding: 14px 0; border-bottom: 1px solid rgba(1, 2, 1, 0.25); }
+    .liens a:last-child { border-bottom: 0; }
+    .liens a:hover, .liens a[aria-current='page'] { border-color: rgba(1, 2, 1, 0.25); text-decoration: underline; text-underline-offset: 6px; }
+    .js .burger { display: flex; margin-left: auto; flex-direction: column; justify-content: space-between; width: 44px; height: 44px; padding: 13px 8px; background: none; border: 0; cursor: pointer; }
+    .burger span { display: block; height: 2px; background: var(--noir); transition: transform .2s, opacity .2s; }
+    .js:not(.ouvert) .liens { display: none; }
+    .js.ouvert { border-bottom: 2px solid var(--noir); padding-bottom: 12px; }
+    .ouvert .burger span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .ouvert .burger span:nth-child(2) { opacity: 0; }
+    .ouvert .burger span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
   }
 </style>
